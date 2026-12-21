@@ -937,6 +937,7 @@
 // 목록 데이터는 items.json 단일 소스에서 불러온다 (loadItems)
 let ITEMS = [];
 let DATA_UPDATED_AT = "";
+let DATA_DONE_IDS = new Set();   // items.json 기준 신청완료 id (동기화 델타 계산용)
 
 const CH_LABEL = { revu: "레뷰", av: "아싸뷰", dq: "디너여왕", tq: "택배여왕", sc: "스타일씨", popo: "포포몬", ring: "링블", rn: "리뷰노트", bq: "뷰티여왕", pr: "파우더룸", chm: "체험인", mr: "미블", jam: "잠자리", rp: "리뷰플", tri: "트리피카" };
 
@@ -1617,16 +1618,26 @@ function mergeCustomItems(arr) {
   return added;
 }
 
-// 지금 화면의 체크·신청완료·숨김 상태 전체(스냅샷)
-function currentStateSnapshot() {
-  const picks = [], dones = [], hiddens = [];
+// 클라우드에는 INITIAL_STATE 대비 달라진 것(델타)만 보낸다 — API 객체 용량 제한(~1KB) 때문에 전체 스냅샷은 못 보냄
+function currentStateDelta() {
+  const initPicks = new Set(INITIAL_STATE.picks);
+  const initHiddens = new Set(INITIAL_STATE.hiddens);
+  const pa = [], pd = [], da = [], dd = [], ha = [], hd = [];
   for (const it of ITEMS) {
-    if (localStorage.getItem("pick_" + it.id) === "1") picks.push(it.id);
-    if (it.st === "done" || localStorage.getItem("done_" + it.id) === "1") dones.push(it.id);
-    if (localStorage.getItem(HIDDEN_PREFIX + it.id) === "1") hiddens.push(it.id);
+    const id = it.id;
+    const p = localStorage.getItem("pick_" + id) === "1";
+    const d = it.st === "done";
+    const h = localStorage.getItem(HIDDEN_PREFIX + id) === "1";
+    const ip = initPicks.has(id), ih = initHiddens.has(id), idn = DATA_DONE_IDS.has(id);
+    if (p && !ip) pa.push(id);
+    if (!p && ip) pd.push(id);
+    if (d && !idn) da.push(id);
+    if (!d && idn) dd.push(id);
+    if (h && !ih) ha.push(id);
+    if (!h && ih) hd.push(id);
   }
   return {
-    picks, dones, hiddens,
+    pa, pd, da, dd, ha, hd,
     add: getCustomItems(),
     hr: localStorage.getItem("hide_revu") === "1",
     t: new Date().toISOString()
@@ -1643,7 +1654,7 @@ async function pushSyncNow() {
     const res = await fetch(SYNC_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "cheotam-ghpages-sync", data: currentStateSnapshot() })
+      body: JSON.stringify({ name: "cheotam-ghpages-sync", data: currentStateDelta() })
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
     setSyncBadge("ok", "☁️ 동기화됨");
@@ -1652,29 +1663,28 @@ async function pushSyncNow() {
   }
 }
 
-function applyRemoteSnapshot(d) {
-  // 새 형식(picks/dones/hiddens 전체)과 옛 델타 형식(pa/pd/da/dd/ha/hd) 모두 읽는다
-  let picks, dones, hiddens;
-  if (Array.isArray(d.picks)) {
-    picks = d.picks; dones = d.dones || []; hiddens = d.hiddens || [];
-  } else {
-    const p = new Set(INITIAL_STATE.picks), dn = new Set(INITIAL_STATE.dones), h = new Set(INITIAL_STATE.hiddens);
-    for (const id of (d.pa || [])) p.add(id);
-    for (const id of (d.pd || [])) p.delete(id);
-    for (const id of (d.da || [])) dn.add(id);
-    for (const id of (d.dd || [])) dn.delete(id);
-    for (const id of (d.ha || [])) h.add(id);
-    for (const id of (d.hd || [])) h.delete(id);
-    picks = [...p]; dones = [...dn]; hiddens = [...h];
-  }
+function applyRemoteState(d) {
+  // 델타 형식(pa/pd/da/dd/ha/hd)과 (이전에 잠깐 쓴) 전체 스냅샷 형식(picks/dones/hiddens) 모두 읽는다
   const hasId = new Set(ITEMS.map(x => x.id));
   for (let i = localStorage.length - 1; i >= 0; i--) {
     const k = localStorage.key(i);
     if (k && (k.startsWith("pick_") || k.startsWith("done_") || k.startsWith(HIDDEN_PREFIX))) localStorage.removeItem(k);
   }
-  for (const id of picks) if (hasId.has(id)) localStorage.setItem("pick_" + id, "1");
-  for (const id of dones) if (hasId.has(id)) localStorage.setItem("done_" + id, "1");
-  for (const id of hiddens) if (hasId.has(id)) localStorage.setItem(HIDDEN_PREFIX + id, "1");
+  if (Array.isArray(d.picks)) {
+    for (const id of d.picks) if (hasId.has(id)) localStorage.setItem("pick_" + id, "1");
+    for (const id of (d.dones || [])) if (hasId.has(id)) localStorage.setItem("done_" + id, "1");
+    for (const id of (d.hiddens || [])) if (hasId.has(id)) localStorage.setItem(HIDDEN_PREFIX + id, "1");
+  } else {
+    const p = new Set(INITIAL_STATE.picks), h = new Set(INITIAL_STATE.hiddens);
+    for (const id of (d.pa || [])) p.add(id);
+    for (const id of (d.pd || [])) p.delete(id);
+    for (const id of (d.ha || [])) h.add(id);
+    for (const id of (d.hd || [])) h.delete(id);
+    for (const id of p) if (hasId.has(id)) localStorage.setItem("pick_" + id, "1");
+    for (const id of h) if (hasId.has(id)) localStorage.setItem(HIDDEN_PREFIX + id, "1");
+    for (const id of (d.da || [])) if (hasId.has(id)) localStorage.setItem("done_" + id, "1");
+    for (const id of (d.dd || [])) if (hasId.has(id)) localStorage.setItem("done_" + id, "0");
+  }
   const hr = (typeof d.hr === "boolean") ? d.hr : INITIAL_STATE.hideRevu;
   localStorage.setItem("hide_revu", hr ? "1" : "0");
   hideRevu = hr;
@@ -1690,20 +1700,18 @@ async function pullSyncNow(rerender = true) {
     const d = json.data || {};
     const remoteTime = d.t ? new Date(d.t).getTime() : 0;
     const dataTime = DATA_UPDATED_AT ? new Date(DATA_UPDATED_AT).getTime() : 0;
-    const isEmpty = !Array.isArray(d.picks) && !(d.pa || []).length && !(d.pd || []).length &&
-      !(d.da || []).length && !(d.dd || []).length && !(d.ha || []).length && !(d.hd || []).length &&
-      !(d.add || []).length;
-    if (!isEmpty && remoteTime > dataTime) {
+    if (remoteTime > dataTime) {
       if (Array.isArray(d.add) && d.add.length) {
         saveCustomItems(d.add);
         mergeCustomItems(d.add);
       }
-      applyRemoteSnapshot(d);
+      applyRemoteState(d);
       setSyncBadge("ok", "☁️ 동기화됨");
       if (rerender) {
         renderRevuFilter(); renderHiddenBar(); renderStats(); renderSeg(); renderChips(); renderSort(); updateBar(); renderList();
       }
     } else {
+      // 클라우드가 이 데이터 배포 시점보다 오래됐으면 무시(지금 화면 상태를 기준으로 다음 변경 때 올라감)
       setSyncBadge("ok", "☁️ 연결됨");
     }
   } catch (e) {
@@ -1945,6 +1953,7 @@ async function loadItems() {
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
   ITEMS = Array.isArray(data) ? data : (data.items || []);
+  DATA_DONE_IDS = new Set(ITEMS.filter(x => x.st === "done").map(x => x.id));
   DATA_UPDATED_AT = data.updatedAt || "";
   if (data.initial) {
     INITIAL_STATE = {
