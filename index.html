@@ -354,16 +354,29 @@
     color: #fff;
     opacity: 1;
   }
-  /* 🏠 내 생활권 (20분) — 묶음 필터 강조 */
-  .region-pill.life20 { border-color: var(--teal); color: var(--teal); }
-  .region-pill.life20 .rn { background: var(--teal-soft); color: var(--teal); }
-  .region-pill.life20.active {
+  /* 🏠 거점 5곳 필터(개별 토글) 강조 */
+  .region-pill.hub { border-color: var(--teal); color: var(--teal); }
+  .region-pill.hub .rn { background: var(--teal-soft); color: var(--teal); }
+  .region-pill.hub.active {
     background: var(--teal);
     border-color: var(--teal);
     color: #fff;
     box-shadow: 0 0 0 2px var(--teal-soft);
   }
-  .region-pill.life20.active .rn { background: rgba(255, 255, 255, 0.25); color: #fff; }
+  .region-pill.hub.active .rn { background: rgba(255, 255, 255, 0.25); color: #fff; }
+  /* 📦 배송형 종류 필터 — 지역 칩과 같은 모양, 활성 색만 구분 */
+  .delivery-wrap .region-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .seg button.deliv-tab { color: var(--teal); }
+  .seg button.deliv-tab.on {
+    background: var(--teal);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .seg button.deliv-tab.on .n { opacity: 0.9; }
   /* 📅 마감 날짜 필터 — 지역 칩과 같은 모양, 활성 색만 구분한다 */
   .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
   .deadline-pill.past { border-style: dashed; color: var(--muted); }
@@ -453,6 +466,8 @@
   .controls.hidden-mode #filter-toggle-btn { display: none; }
   /* 맛집 방문형 보기에서는 세부 칩을 숨기고 지역 필터를 보여 준다 (정렬·레뷰 토글은 🏷️ 필터 안에 유지) */
   .controls.food-mode #chips { display: none; }
+  /* 배송형 보기에서는 종류 필터를 보여 주고 세부 칩은 숨긴다 */
+  .controls.delivery-mode #chips { display: none; }
   /* 레뷰 빼고 보기 스위치 */
   .revu-filter {
     display: flex;
@@ -1059,8 +1074,12 @@
     </div>
     <div class="seg" id="seg"></div>
     <div id="region-wrap" class="region-wrap" hidden>
-      <span class="region-label">📍 지역</span>
-      <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 지역 선택"></div>
+      <span class="region-label">📍 거점·지역</span>
+      <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 거점·지역 선택"></div>
+    </div>
+    <div id="delivery-wrap" class="region-wrap delivery-wrap" hidden>
+      <span class="region-label">📦 종류</span>
+      <div id="delivery-row" class="region-row" role="group" aria-label="배송형 종류 선택"></div>
     </div>
     <div id="deadline-wrap" class="region-wrap deadline-wrap" hidden>
       <span class="region-label">📅 마감일</span>
@@ -1081,7 +1100,8 @@
         <summary>📊 통계 · 사용 안내</summary>
         <p class="sub"><b>체크박스</b>로 고르고 <b>카드</b>를 눌러 조건을 확인해요. 변경 사항은 클라우드와 양방향 동기화돼요.</p>
         <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
-        <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 <b>🏠 내 생활권 (20분)</b> 묶음이나 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
+        <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 거점별 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 📍 선릉역 20분 · 👭 연경이네 20분</b>(대중교통·도보 20분 이내, 여러 개 함께 선택 가능)와 <b>💄 더끌림(한남) 도보10분</b>(대중교통 없이 도보만 10분 이내), 또는 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
+        <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
         <div class="stat-row" id="stats"></div>
         <div class="notice">
           🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
@@ -1232,8 +1252,7 @@ function isFoodVisit(item) {
 // 브랜드명이 지역 키워드를 품은 오매칭은 좁은 가드로 뺐다: 남산(?!왕돈까스)=원조남산왕돈까스(명동)·(?:^|[^고])청담=고청담(용산)·반포(?!식스)=반포식스·옥수(?!수)=옥수수·이대(?!로)=이대로·(?:^|[^녹])사평=녹사평역(용산 해방촌)
 const REGION_DEFS = [
   { k: "전체", label: "전체", re: null },
-  // 2026-12-24 Claire 확정(집·영락교회·연경(교대)·민형(선정릉) 도보+지하철 20분 전후) — mini Oi 기준본 AREA_DEFS.life20 정규식
-  { k: "life20", label: "🏠 내 생활권 (20분)", re: /서빙고|이촌|신용산|용산(?!구\s*서빙고)|삼각지|용리단|한남|이태원|녹사평|보광|교대|서초|남부터미널|반포(?!식스)|선정릉|선릉|강남구청|삼성(?!대주옥)|삼성중앙|역삼|(?:^|[^고])청담|을지로|충무로|명동|종각|종로[1-5]?가|회현|동국대|필동|광화문|다동|무교|소공|북창|남대문|장교|중구/ },
+  // 2026-12-24 거점 필터로 분리 — 기존 life20 정규식은 HUB_DEFS(거점 5곳, items.json hubs 태그)로 대체
   { k: "천호", label: "천호", re: /천호/ },
   { k: "종각", label: "종각", re: /종각/ },
   { k: "명동", label: "명동", re: /명동/ },
@@ -1268,6 +1287,35 @@ function matchesRegion(item, key) {
   if (!def || !def.re) return true;
   return def.re.test(regionText(item));
 }
+
+// ===== 🏠 거점 5곳 (맛집 방문형) =====
+// 4곳은 대중교통·도보 20분 이내, 💄 더끌림(한남)은 대중교통 없이 도보만 10분 이내.
+// items.json 방문형 항목의 hubs 배열 태그로 매칭하며, 여러 개를 켜면 합집합(어느 한 거점이라도 해당)이다.
+const HUB_DEFS = [
+  { k: "park", label: "🏠 파크타워 20분", aria: "파크타워 20분" },
+  { k: "church", label: "⛪ 영락교회 20분", aria: "영락교회 20분" },
+  { k: "seolleung", label: "📍 선릉역 20분", aria: "선릉역 20분" },
+  { k: "yeon", label: "👭 연경이네 20분", aria: "연경이네 20분" },
+  { k: "dk", label: "💄 더끌림(한남) 도보10분", aria: "더끌림 한남 도보 10분" }
+];
+let hubKeys = new Set();
+function matchesHubs(item) {
+  if (!hubKeys.size) return true;
+  return (item.hubs || []).some(h => hubKeys.has(h));
+}
+// ===== 📦 배송형 종류 필터 =====
+const DCAT_DEFS = [
+  { k: "beauty", label: "💄 뷰티" },
+  { k: "food", label: "🍽️ 식품·음료" },
+  { k: "health", label: "💊 건강·영양제" },
+  { k: "living", label: "🏠 리빙·생활" },
+  { k: "fashion", label: "👗 패션·잡화" },
+  { k: "digital", label: "📱 디지털·문구" },
+  { k: "etc", label: "🧩 기타" }
+];
+let dcatKey = "전체";
+function isDelivery(item) { return !!item && item.type === "배송"; }
+function passesDcat(item, key) { return !key || key === "전체" || item.dcat === key; }
 
 let statusTab = "todo";       // todo | done | out | revu | food | all
 let chipKey = "all";
@@ -1563,15 +1611,66 @@ function renderRegion() {
   const food = visibleItems().filter(isFoodVisit);
   const prevScroll = el.scrollLeft;      // 칩을 눌러 다시 그릴 때 가로 스크롤이 맨 앞으로 되돌아가지 않게 (선택한 지역이 보이도록)
   el.innerHTML = "";
-  for (const r of REGION_DEFS) {
-    const n = r.re ? food.filter(x => r.re.test(regionText(x))).length : food.length;
+  const mkPill = (label, n, on, cls, aria, onclick) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "region-pill" + (r.k === "life20" ? " life20" : "") + (regionKey === r.k ? " active" : "") + (r.re && n === 0 ? " zero" : "");
-    b.setAttribute("aria-pressed", regionKey === r.k ? "true" : "false");
-    b.setAttribute("aria-label", (r.k === "전체" ? "전체 지역" : (r.k === "life20" ? "내 생활권 20분" : r.k + " 지역")) + " 맛집 방문형 " + n + "건");
-    b.innerHTML = esc(r.label) + '<span class="rn">' + n + "</span>";
-    b.onclick = () => { regionKey = r.k; renderRegion(); renderSeg(); renderList(); };
+    b.className = "region-pill" + (cls ? " " + cls : "") + (on ? " active" : "") + (n === 0 ? " zero" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", aria);
+    b.innerHTML = esc(label) + '<span class="rn">' + n + "</span>";
+    b.onclick = onclick;
+    el.appendChild(b);
+  };
+  // 전체 — 거점·지역 선택 모두 해제
+  mkPill("전체", food.length, regionKey === "전체" && hubKeys.size === 0, "", "전체 거점·지역 맛집 방문형 " + food.length + "건", () => {
+    regionKey = "전체"; hubKeys.clear(); renderRegion(); renderSeg(); renderList();
+  });
+  // 거점 5곳 — 개별 토글(여러 개 함께 켜면 어느 한 거점에라도 해당하는 것만)
+  for (const h of HUB_DEFS) {
+    const n = food.filter(x => (x.hubs || []).includes(h.k)).length;
+    mkPill(h.label, n, hubKeys.has(h.k), "hub", h.aria + " 맛집 방문형 " + n + "건", () => {
+      if (hubKeys.has(h.k)) hubKeys.delete(h.k); else hubKeys.add(h.k);
+      regionKey = "전체";
+      renderRegion(); renderSeg(); renderList();
+    });
+  }
+  // 지역 28곳 — 하나만 선택
+  for (const r of REGION_DEFS) {
+    if (r.k === "전체") continue;
+    const n = r.re ? food.filter(x => r.re.test(regionText(x))).length : food.length;
+    mkPill(r.label, n, hubKeys.size === 0 && regionKey === r.k, "", r.k + " 지역 맛집 방문형 " + n + "건", () => {
+      regionKey = r.k; hubKeys.clear(); renderRegion(); renderSeg(); renderList();
+    });
+  }
+  el.scrollLeft = prevScroll;
+  keepActivePillVisible(el);
+}
+function renderDelivery() {
+  const wrap = document.getElementById("delivery-wrap");
+  const el = document.getElementById("delivery-row");
+  const controls = document.getElementById("controls");
+  if (!wrap || !el || !controls) return;
+  const active = statusTab === "delivery" && !showHidden;
+  wrap.hidden = !active;
+  controls.classList.toggle("delivery-mode", active);
+  if (!active) return;
+  const dels = visibleItems().filter(isDelivery);
+  const prevScroll = el.scrollLeft;
+  el.innerHTML = "";
+  const keys = ["전체"].concat(DCAT_DEFS.map(d => d.k));
+  if (!keys.includes(dcatKey)) dcatKey = "전체";
+  for (const k of keys) {
+    const def = DCAT_DEFS.find(d => d.k === k);
+    const n = k === "전체" ? dels.length : dels.filter(x => x.dcat === k).length;
+    if (k !== "전체" && n === 0) continue;   // 빈 종류 칩은 그리지 않는다
+    const on = dcatKey === k;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "region-pill" + (on ? " active" : "") + (n === 0 ? " zero" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", (k === "전체" ? "전체 배송형 종류" : (def.label + " 배송형")) + " " + n + "건");
+    b.innerHTML = esc(k === "전체" ? "전체" : def.label) + '<span class="rn">' + n + "</span>";
+    b.onclick = () => { dcatKey = k; renderDelivery(); renderSeg(); renderList(); };
     el.appendChild(b);
   }
   el.scrollLeft = prevScroll;
@@ -1587,6 +1686,7 @@ function renderSeg() {
     { k: "done", label: "신청완료", n: countTab("done", q) },
     { k: "out", label: "제외·마감", n: countTab("out", q) },
     { k: "food", label: "🍽️ 맛집 방문형", n: countTab("food", q), cls: "food-tab" },
+    { k: "delivery", label: "📦 배송형", n: countTab("delivery", q), cls: "deliv-tab" },
     { k: "revu", label: "🔗 레뷰만", n: countTab("revu", q) },
     { k: "all", label: "전체", n: countTab("all", q) }
   ];
@@ -1641,6 +1741,13 @@ function renderFilterToggle() {
   const def = CHIP_DEFS.find(c => c.k === chipKey);
   const parts = [];
   if (chipKey !== "all" && def) parts.push(def.label);
+  if (hubKeys.size) {
+    parts.push([...hubKeys].map(k => (HUB_DEFS.find(h => h.k === k) || {}).label || k).join("+"));
+  }
+  if (statusTab === "delivery" && dcatKey !== "전체") {
+    const dd = DCAT_DEFS.find(d => d.k === dcatKey);
+    if (dd) parts.push(dd.label);
+  }
   if (hideRevu) parts.push("레뷰 숨김");
   if (sortMode !== "deadline") {
     const sd = SORT_DEFS.find(s => s.k === sortMode);
@@ -1840,7 +1947,8 @@ function inTab(item, tab) {
   if (tab === "todo") return canPick(item);
   if (tab === "done") return item.st === "done";
   if (tab === "out") return outOfScope(item);
-  if (tab === "food") return isFoodVisit(item) && matchesRegion(item, regionKey);
+  if (tab === "food") return isFoodVisit(item) && matchesRegion(item, regionKey) && matchesHubs(item);
+  if (tab === "delivery") return isDelivery(item);
   return true;   // all / revu
 }
 function passesPicked(item) {
@@ -1851,7 +1959,11 @@ function tabSource(tab) {
 }
 // 탭 숫자 = 그 탭을 눌렀을 때 실제로 보게 되는 목록 수 (검색·칩·지역·정렬까지 같은 기준)
 function countTab(tab, q) {
-  return tabSource(tab).filter(x => matchQuery(x, q) && passesPicked(x) && (tab === "food" ? inTab(x, "food") : (inTab(x, tab) && passesChip(x, chipKey)))).length;
+  return tabSource(tab).filter(x => matchQuery(x, q) && passesPicked(x) && (
+    tab === "food" ? inTab(x, "food") :
+    tab === "delivery" ? (inTab(x, "delivery") && passesDcat(x, dcatKey)) :
+    (inTab(x, tab) && passesChip(x, chipKey))
+  )).length;
 }
 // ---- 카드 표시 정리 헬퍼 ----
 // 배지용 짧은 이동 문구: 괄호(거리·동명)와 뒤의 구 표시를 덜어낸다
@@ -1955,8 +2067,12 @@ function baseRows() {
   return src.filter(item => {
     if (!showHidden) {
       if (statusTab === "food") {
-        // 🍽️ 맛집 방문형: 방문형 식당·카페만, 지역 필터(+검색·정렬)를 적용한다
+        // 🍽️ 맛집 방문형: 방문형 식당·카페만, 거점·지역 필터(+검색·정렬)를 적용한다
         if (!inTab(item, "food")) return false;
+      } else if (statusTab === "delivery") {
+        // 📦 배송형: 배송형만, 종류 필터(+검색·정렬)를 적용한다
+        if (!inTab(item, "delivery")) return false;
+        if (!passesDcat(item, dcatKey)) return false;
       } else {
         if (!inTab(item, statusTab)) return false;
         if (!passesChip(item, chipKey)) return false;
@@ -1968,6 +2084,8 @@ function baseRows() {
 }
 function renderList() {
   renderRegion();
+  renderDelivery();
+  renderFilterToggle();
   const q = searchQuery();
   const sort = sortMode;
   let rows = baseRows();
@@ -1994,11 +2112,23 @@ function renderList() {
     if (showHidden) {
       el.innerHTML = '<div class="empty">숨긴 항목이 없어요.<br>카드 아래 <b>숨기기</b>를 누르면 여기로 모여요.</div>';
     } else if (statusTab === "food") {
+      const hubNames = [...hubKeys].map(k => (HUB_DEFS.find(h => h.k === k) || {}).label || k).join(" · ");
       const msg = q
         ? "‘" + esc(q) + "’ 검색어에 맞는 맛집 방문형 캠페인이 없어요."
-        : (regionKey !== "전체"
-          ? "‘" + esc(regionKey === "life20" ? "내 생활권 (20분)" : regionKey) + "’ 지역 맛집 방문형 캠페인이 없어요.<br>지역을 <b>전체</b>로 바꾸거나 다른 지역을 골라 보세요."
-          : "맛집 방문형 캠페인이 없어요.");
+        : (hubKeys.size
+          ? "‘" + esc(hubNames) + "’ 거점에 맞는 맛집 방문형 캠페인이 없어요.<br>거점을 해제하거나 다른 거점·지역을 골라 보세요."
+          : (regionKey !== "전체"
+            ? "‘" + esc(regionKey) + "’ 지역 맛집 방문형 캠페인이 없어요.<br>지역을 <b>전체</b>로 바꾸거나 다른 지역을 골라 보세요."
+            : "맛집 방문형 캠페인이 없어요."));
+      el.innerHTML = '<div class="empty">' + msg +
+        (hideRevu ? "<br>레뷰 빼고 보기 중이라 레뷰 캠페인은 빠져 있어요." : "") + "</div>";
+    } else if (statusTab === "delivery") {
+      const dName = dcatKey === "전체" ? "" : ((DCAT_DEFS.find(d => d.k === dcatKey) || {}).label || dcatKey);
+      const msg = q
+        ? "‘" + esc(q) + "’ 검색어에 맞는 배송형 캠페인이 없어요."
+        : (dcatKey !== "전체"
+          ? "‘" + esc(dName) + "’ 종류의 배송형 캠페인이 없어요.<br>종류를 <b>전체</b>로 바꿔 보세요."
+          : "배송형 캠페인이 없어요.");
       el.innerHTML = '<div class="empty">' + msg +
         (hideRevu ? "<br>레뷰 빼고 보기 중이라 레뷰 캠페인은 빠져 있어요." : "") + "</div>";
     } else if (hideRevu) {
