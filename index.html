@@ -65,8 +65,8 @@
   header {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 5px;
+    margin-bottom: 8px;
     min-width: 0;
     max-width: 100%;
   }
@@ -80,7 +80,7 @@
   h1 {
     margin: 0;
     font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 400;
     letter-spacing: -0.02em;
   }
@@ -92,10 +92,10 @@
   }
   .date-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     background: var(--surface-2);
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
   }
   .refresh-btn {
@@ -106,8 +106,8 @@
     background: var(--surface);
     color: var(--text);
     border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 12px;
+    padding: 3px 9px;
+    font-size: 11.5px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
@@ -121,13 +121,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
     border-radius: 10px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.12s, border-color 0.15s;
@@ -135,10 +135,28 @@
   .refresh-icon-btn:active { transform: scale(0.95); }
   .refresh-icon-btn.spinning { opacity: 0.65; border-color: var(--accent); color: var(--accent); }
   .sub {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
     margin: 0;
   }
+  /* 접어 두는 사용 안내·통계 */
+  .guide { min-width: 0; }
+  .guide summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 2px 0;
+    list-style: none;
+    user-select: none;
+  }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::before { content: "▸ "; }
+  .guide[open] summary::before { content: "▾ "; }
+  .guide[open] summary { margin-bottom: 3px; }
+  .guide .sub { font-size: 11.5px; margin: 0 0 2px; }
+  .guide .stat-row { margin-top: 4px; }
+  .guide .notice { margin: 6px 0 2px; }
   .stat-row {
     display: flex;
     gap: 6px;
@@ -156,12 +174,12 @@
     max-width: 100%;
     min-width: 0;
     background: var(--bg);
-    padding: 8px 0 10px;
+    padding: 6px 0 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .search-row { display: flex; gap: 8px; width: 100%; max-width: 100%; min-width: 0; }
   .search-input {
@@ -172,8 +190,8 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 14px;
+    padding: 7px 11px;
+    font-size: 13.5px;
     font-family: inherit;
     outline: none;
   }
@@ -181,12 +199,12 @@
   /* 정렬 전환 (마감임박 / 최근추가 …) */
   .sort-row {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     min-width: 0;
-    padding-bottom: 2px;
+    padding-bottom: 0;
     scrollbar-width: none;
   }
   .sort-row::-webkit-scrollbar { display: none; }
@@ -196,13 +214,14 @@
     background: var(--surface);
     color: var(--muted);
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    padding: 4px 10px;
+    font-size: 12px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
   }
+  .sort-pill.sort-more { border-style: dashed; padding: 4px 8px; }
   .sort-pill.on {
     background: var(--text);
     color: var(--bg);
@@ -224,26 +243,26 @@
     max-width: 100%;
     min-width: 0;
     background: var(--surface-2);
-    border-radius: 11px;
-    padding: 3px;
-    gap: 3px;
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
   }
   @media (min-width: 640px) {
     .seg { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
   .seg button {
     min-width: 0;
-    min-height: 36px;
+    min-height: 30px;
     overflow: hidden;
     text-overflow: ellipsis;
     border: none;
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 8px 4px;
-    border-radius: 9px;
+    padding: 5px 4px;
+    border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -252,7 +271,7 @@
     color: var(--text);
     box-shadow: var(--shadow);
   }
-  .seg button .n { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; opacity: 0.75; margin-left: 2px; }
+  .seg button .n { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; opacity: 0.75; margin-left: 2px; }
   /* 🍽️ 맛집 방문형 전용 탭 강조 */
   .seg button.food-tab { color: var(--accent); }
   .seg button.food-tab.on {
@@ -273,18 +292,18 @@
   .region-wrap[hidden] { display: none; }
   .region-label {
     flex: 0 0 auto;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     color: var(--muted);
     white-space: nowrap;
   }
   .region-row {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex: 1 1 auto;
     min-width: 0;
     overflow-x: auto;
-    padding: 2px 0 3px;
+    padding: 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -293,14 +312,14 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    min-height: 38px;
+    gap: 4px;
+    min-height: 28px;
     border: 1.5px solid var(--border);
     background: var(--surface);
     color: var(--text);
     border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 13px;
+    padding: 3px 10px;
+    font-size: 12px;
     font-weight: 700;
     font-family: inherit;
     white-space: nowrap;
@@ -310,9 +329,9 @@
   .region-pill:active { transform: scale(0.96); }
   .region-pill .rn {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 0 5px;
     border-radius: 999px;
     background: var(--surface-2);
     color: var(--muted);
@@ -327,6 +346,8 @@
     border-color: var(--accent);
     border-style: solid;
     color: #fff;
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--accent-soft);
   }
   .region-pill.active .rn {
     background: rgba(255, 255, 255, 0.25);
@@ -334,17 +355,20 @@
     opacity: 1;
   }
   /* 📅 마감 날짜 필터 — 지역 칩과 같은 모양, 활성 색만 구분한다 */
-  .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); }
+  .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
+  .deadline-pill.past { border-style: dashed; color: var(--muted); }
+  .deadline-pill.past.active { color: #fff; }
   .chips {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: 0;
     scrollbar-width: none;
     min-width: 0;
   }
+  .chips[hidden] { display: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto;
@@ -352,8 +376,8 @@
     background: var(--surface);
     color: var(--muted);
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    padding: 4px 10px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     font-family: inherit;
@@ -369,26 +393,27 @@
     border-color: var(--accent);
     font-weight: 700;
   }
-  /* 숨긴 항목 보기 토글 */
-  .hidden-row {
+  /* 필터 칩 접기 + 숨긴 항목 보기 토글 */
+  .mini-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
+    align-items: center;
     min-width: 0;
   }
   .hidden-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     max-width: 100%;
     min-width: 0;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 4px 10px;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -397,7 +422,7 @@
   }
   .hidden-pill .n {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 10.5px;
     font-weight: 700;
     opacity: 0.9;
   }
@@ -413,20 +438,22 @@
   /* 숨긴 항목만 보는 중에는 상태·칩 필터를 잠시 감춘다 (적용되지 않는 필터라 헷갈리지 않게) */
   .controls.hidden-mode .seg,
   .controls.hidden-mode .chips,
-  .controls.hidden-mode .region-wrap { display: none; }
+  .controls.hidden-mode .region-wrap,
+  .controls.hidden-mode #chips-toggle { display: none; }
   /* 맛집 방문형 보기에서는 일반 칩 대신 지역 필터를 보여 준다 */
-  .controls.food-mode #chips { display: none; }
+  .controls.food-mode #chips,
+  .controls.food-mode #chips-toggle { display: none; }
   /* 레뷰 빼고 보기 스위치 */
   .revu-filter {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 13px;
-    padding: 9px 12px;
-    margin: 0 0 12px;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin: 0 0 8px;
     cursor: pointer;
     font-family: inherit;
     text-align: left;
@@ -443,20 +470,25 @@
     flex: 1;
     min-width: 0;
     display: flex;
-    flex-direction: column;
-    gap: 1px;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
   }
   .revu-filter .rf-txt b {
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--text);
+    white-space: nowrap;
   }
   .revu-filter.on .rf-txt b { color: var(--accent); }
   .revu-filter .rf-txt i {
     font-style: normal;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .rf-rec {
     font-size: 10px;
@@ -473,9 +505,9 @@
     background: var(--accent);
   }
   .switch {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 25px;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 21px;
     border-radius: 999px;
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -487,8 +519,8 @@
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 19px;
-    height: 19px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: var(--surface);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
@@ -499,7 +531,7 @@
     border-color: var(--accent);
   }
   .revu-filter.on .switch::after {
-    transform: translateX(17px);
+    transform: translateX(15px);
     background: #fff;
   }
   .stat-row .hf b { color: var(--accent); }
@@ -575,18 +607,22 @@
   .badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 5px;
+    gap: 4px;
+    margin-bottom: 4px;
   }
   .badge {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 2px 7px;
+    padding: 1.5px 6px;
     border-radius: 6px;
     background: var(--surface-2);
     color: var(--muted);
     white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .badge.rate { background: #FFF4D6; color: #7A5300; font-weight: 700; }
   .badge.visit { background: var(--teal-soft); color: var(--teal); }
   .badge.warn { background: var(--amber-soft); color: var(--amber); }
   .badge.low { background: var(--accent-soft); color: var(--accent); }
@@ -601,6 +637,7 @@
   .card.st-out { opacity: .78; }
   @media (prefers-color-scheme: dark) {
     .badge.av { background: #232A45; color: #A9B7F5; }
+    .badge.rate { background: #3B2F0E; color: #F3C969; }
   }
   .group-label {
     grid-column: 1 / -1;
@@ -631,13 +668,17 @@
     font-weight: 700;
     margin: 0 0 3px;
     word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .card.st-done .name { color: var(--muted); }
   .reward {
     font-size: 13px;
     color: var(--text);
-    margin: 0 0 6px;
+    margin: 0 0 3px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
+  .reward.extra { font-size: 12px; color: var(--muted); }
   .meta {
     display: flex;
     flex-wrap: wrap;
@@ -647,9 +688,45 @@
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
   }
   .mission {
-    margin-top: 4px;
+    margin-top: 3px;
     font-size: 11.5px;
     color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* 핵심 줄: 5/10명 · 마감 12/29 — 크고 선명하게 */
+  .keyline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin: 3px 0 2px;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .keyline .sep { color: var(--muted); font-weight: 600; }
+  .keyline .k-dead { color: var(--accent); }
+  .keyline .k-dead.today { color: var(--rose); }
+  .keyline .k-dead.past { color: var(--muted); }
+  .perline {
+    font-size: 11.5px;
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* flag 원문 중 배지로 뽑은 내용을 뺀 메모 — 줄바꿈되는 작은 회색 안내 줄 */
+  .fnote {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--muted);
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
   }
   .toggle-row {
     display: flex;
@@ -796,18 +873,18 @@
     background: var(--amber-soft);
     color: var(--amber);
     border: 1px solid rgba(180, 83, 9, 0.25);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    margin: 0 0 12px;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin: 0 0 8px;
   }
   .notice b { font-weight: 800; }
 
   .sync-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 8px;
+    font-size: 10.5px;
+    padding: 2px 7px;
     border-radius: 999px;
     background: var(--teal-soft);
     color: var(--teal);
@@ -817,18 +894,18 @@
   .sync-badge.busy { background: var(--amber-soft); color: var(--amber); border-color: rgba(180,83,9,0.25); }
   .action-bar {
     display: flex;
-    gap: 8px;
+    gap: 5px;
     flex-wrap: wrap;
-    margin: 0 0 12px;
+    margin: 0 0 8px;
   }
   .add-btn {
     appearance: none;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 13px;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: var(--shadow);
@@ -916,22 +993,25 @@
       <h1>🎁 체험단 고르기</h1>
       <div class="title-right">
         <span class="date-badge" id="data-badge">목록 불러오는 중…</span><span id="sync-badge" class="sync-badge">☁️ 연결 중…</span>
-        <button type="button" id="refresh-btn" class="refresh-btn" aria-label="목록과 상태 새로고침">↻ 새로고침</button>
+        <button type="button" id="refresh-btn" class="refresh-btn" title="목록·상태 새로고침" aria-label="목록과 상태 새로고침">↻</button>
       </div>
     </div>
-    <p class="sub"><b>체크박스</b>로 고르고 <b>카드</b>를 눌러 조건을 확인해요. 변경 사항은 클라우드와 양방향 동기화돼요.</p>
-    <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
-    <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
-    <div class="stat-row" id="stats"></div>
+    <details class="guide">
+      <summary>📊 통계 · 사용 안내</summary>
+      <p class="sub"><b>체크박스</b>로 고르고 <b>카드</b>를 눌러 조건을 확인해요. 변경 사항은 클라우드와 양방향 동기화돼요.</p>
+      <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
+      <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
+      <div class="stat-row" id="stats"></div>
+      <div class="notice">
+        🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
+      </div>
+    </details>
   </header>
 
-  <div class="notice">
-    🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
-  </div>
   <div class="action-bar">
     <button type="button" id="open-add-btn" class="add-btn primary">➕ 캠페인 추가</button>
-    <button type="button" id="open-batch-btn" class="add-btn">📋 여러 개 한 번에 붙여넣기</button>
-    <button type="button" id="export-picked-btn" class="add-btn">📤 체크 목록 복사</button>
+    <button type="button" id="open-batch-btn" class="add-btn">📋 일괄 붙여넣기</button>
+    <button type="button" id="export-picked-btn" class="add-btn">📤 체크 복사</button>
   </div>
 <button type="button" class="revu-filter" id="revu-filter" aria-pressed="false">
     <span class="rf-txt">
@@ -956,8 +1036,11 @@
       <span class="region-label">📅 마감일</span>
       <div id="deadline-row" class="region-row" role="group" aria-label="마감 날짜 선택"></div>
     </div>
-    <div id="chips" class="chips"></div>
-    <div class="hidden-row">
+    <div id="chips" class="chips" hidden></div>
+    <div class="mini-row">
+      <button type="button" class="hidden-pill" id="chips-toggle" aria-expanded="false" aria-controls="chips">
+        <span aria-hidden="true">🏷️</span><span id="ct-txt">필터</span><span aria-hidden="true">▾</span>
+      </button>
       <button type="button" class="hidden-pill" id="hidden-pill" aria-pressed="false">
         <span aria-hidden="true">🙈</span><span id="hp-txt">숨긴 항목 보기 <span class="n">0</span></span>
       </button>
@@ -1139,20 +1222,22 @@ function matchesRegion(item, key) {
 let statusTab = "todo";       // todo | done | out | revu | food | all
 let chipKey = "all";
 let regionKey = "전체";       // 맛집 방문형 지역 필터 (기기 안에서만, 저장 안 함)
-let deadlineFilter = "";     // 📅 마감 날짜 필터: "YYYY-MM-DD" | "__none__" | ""(전체) (기기 안에서만, 저장 안 함)
+let deadlineFilter = "";     // 📅 마감 날짜 필터: "YYYY-MM-DD" | "__past__" | "__none__" | ""(전체) (기기 안에서만, 저장 안 함)
 let clearArmed = false;
 let hideRevu = localStorage.getItem("hide_revu") === "1";   // 레뷰 빼고 보기 (본인이 마지막에 둔 상태 유지)
-let sortMode = localStorage.getItem("sort_mode") || "deadline";   // deadline | added | ratio | default | picked
+let sortMode = localStorage.getItem("sort_mode") || "deadline";   // deadline | ratio | added | applied | announce | default | picked
 let showHidden = false;       // 숨긴 항목만 보기 (보기 모드라 기기에 저장하지 않음)
+let sortMoreOpen = false;     // 정렬 더보기 펼침 (기기 안에서만, 저장 안 함)
+let chipsOpen = false;        // 일반 필터 칩 펼침 (기기 안에서만, 저장 안 함)
 const HIDDEN_PREFIX = "hidden_";   // 숨김 키: hidden_<id> (pick_<id> 와 분리)
 const SORT_DEFS = [
   { k: "deadline", label: "마감일순" },
+  { k: "ratio", label: "당첨확률순" },
   { k: "added", label: "최근추가" },
-  { k: "ratio", label: "🎯 당첨확률순" },
-  { k: "applied", label: "📅 신청일순" },
-  { k: "announce", label: "📣 발표일순" },
-  { k: "default", label: "기본순" },
-  { k: "picked", label: "체크한것만" }
+  { k: "applied", label: "신청일순", extra: true },
+  { k: "announce", label: "발표일순", extra: true },
+  { k: "default", label: "기본순", extra: true },
+  { k: "picked", label: "체크한것만", extra: true }
 ];
 const openSet = new Set();    // 펼친 카드 (기기 안에서만)
 
@@ -1210,6 +1295,7 @@ function latestAddDate() {
 function setSort(k) {
   sortMode = k;
   dateFilter = "";
+  if (!SORT_DEFS.some(d => d.extra && d.k === k)) sortMoreOpen = false;
   localStorage.setItem("sort_mode", k);
   if (k === "applied" && statusTab === "todo") {
     statusTab = "done";
@@ -1221,16 +1307,27 @@ function setSort(k) {
 function renderSort() {
   const el = document.getElementById("sort-row");
   el.innerHTML = "";
+  const extraOn = SORT_DEFS.some(d => d.extra && d.k === sortMode);
+  const showExtras = sortMoreOpen || extraOn;
   for (const d of SORT_DEFS) {
+    if (d.extra && !showExtras) continue;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "sort-pill" + (sortMode === d.k ? " on" : "") + (d.k === "added" ? " hot" : "");
+    b.className = "sort-pill" + (sortMode === d.k ? " on" : "");
     b.setAttribute("aria-pressed", sortMode === d.k ? "true" : "false");
-    let label = d.label;
-    if (d.k === "added") label = "🆕 " + label;
-    b.innerHTML = label;
+    b.textContent = d.label;
     b.onclick = () => setSort(d.k);
     el.appendChild(b);
+  }
+  if (!extraOn) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "sort-pill sort-more";
+    more.setAttribute("aria-expanded", showExtras ? "true" : "false");
+    more.setAttribute("aria-label", showExtras ? "정렬 옵션 접기" : "정렬 옵션 더보기");
+    more.textContent = showExtras ? "접기 ▴" : "더보기 ▾";
+    more.onclick = () => { sortMoreOpen = !sortMoreOpen; renderSort(); };
+    el.appendChild(more);
   }
 }
 
@@ -1330,8 +1427,8 @@ function renderRevuFilter() {
   btn.setAttribute("aria-pressed", hideRevu ? "true" : "false");
   const others = visibleItems().length;
   document.getElementById("rf-sub").textContent = hideRevu
-    ? "레뷰 " + revuCount() + "건 숨김 · 다른 채널 " + others + "건만 보는 중 (체크한 레뷰는 보관)"
-    : "레뷰 " + revuCount() + "건을 목록에서 숨기고 다른 채널만 봅니다";
+    ? "레뷰 " + revuCount() + "건 숨김 · " + others + "건 보는 중"
+    : "레뷰 " + revuCount() + "건 목록에서 숨기기";
 }
 function setHideRevu(on) {
   hideRevu = on;
@@ -1412,6 +1509,7 @@ function renderRegion() {
   controls.classList.toggle("food-mode", active);
   if (!active) return;
   const food = visibleItems().filter(isFoodVisit);
+  const prevScroll = el.scrollLeft;      // 칩을 눌러 다시 그릴 때 가로 스크롤이 맨 앞으로 되돌아가지 않게 (선택한 지역이 보이도록)
   el.innerHTML = "";
   for (const r of REGION_DEFS) {
     const n = r.re ? food.filter(x => r.re.test(regionText(x))).length : food.length;
@@ -1421,26 +1519,24 @@ function renderRegion() {
     b.setAttribute("aria-pressed", regionKey === r.k ? "true" : "false");
     b.setAttribute("aria-label", (r.k === "전체" ? "전체 지역" : r.k + " 지역") + " 맛집 방문형 " + n + "건");
     b.innerHTML = esc(r.label) + '<span class="rn">' + n + "</span>";
-    b.onclick = () => { regionKey = r.k; renderRegion(); renderList(); };
+    b.onclick = () => { regionKey = r.k; renderRegion(); renderSeg(); renderList(); };
     el.appendChild(b);
   }
+  el.scrollLeft = prevScroll;
+  keepActivePillVisible(el);
 }
 function renderSeg() {
-  const vis = visibleItems();
-  const todo = vis.filter(x => canPick(x)).length;
-  const done = vis.filter(x => x.st === "done").length;
-  const out = vis.filter(outOfScope).length;
   const el = document.getElementById("seg");
   el.innerHTML = "";
-  const revuOnlyCnt = ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu").length;
-  const foodCnt = vis.filter(isFoodVisit).length;
+  const q = searchQuery();
+  // 탭 숫자는 지금 검색·칩·지역·정렬까지 반영한 "그 탭을 눌렀을 때의 목록 수" — 마감일 칩의 전체 숫자와 같게 맞춘다
   const defs = [
-    { k: "todo", label: "고를 것", n: todo },
-    { k: "done", label: "신청완료", n: done },
-    { k: "out", label: "제외·마감", n: out },
-    { k: "food", label: "🍽️ 맛집 방문형", n: foodCnt, cls: "food-tab" },
-    { k: "revu", label: "🔗 레뷰만", n: revuOnlyCnt },
-    { k: "all", label: "전체", n: vis.length }
+    { k: "todo", label: "고를 것", n: countTab("todo", q) },
+    { k: "done", label: "신청완료", n: countTab("done", q) },
+    { k: "out", label: "제외·마감", n: countTab("out", q) },
+    { k: "food", label: "🍽️ 맛집 방문형", n: countTab("food", q), cls: "food-tab" },
+    { k: "revu", label: "🔗 레뷰만", n: countTab("revu", q) },
+    { k: "all", label: "전체", n: countTab("all", q) }
   ];
   for (const s of defs) {
     const b = document.createElement("button");
@@ -1455,6 +1551,8 @@ function renderSeg() {
 function renderChips() {
   const el = document.getElementById("chips");
   el.innerHTML = "";
+  el.hidden = !chipsOpen;
+  renderChipsToggle();
   const vis = visibleItems();
   if (hideRevu) {
     const st = document.createElement("button");
@@ -1480,9 +1578,21 @@ function renderChips() {
     btn.type = "button";
     btn.className = "chip" + (chipKey === c.k ? " active" : "");
     btn.textContent = c.label + " " + n;
-    btn.onclick = () => { chipKey = c.k; renderChips(); renderList(); };
+    btn.onclick = () => { chipKey = c.k; renderChips(); renderSeg(); renderList(); };
     el.appendChild(btn);
   }
+}
+// 접혀 있는 일반 필터 칩의 토글 — 어떤 필터가 켜져 있는지 토글에 그대로 보여 준다
+function renderChipsToggle() {
+  const t = document.getElementById("chips-toggle");
+  if (!t) return;
+  const on = chipKey !== "all";
+  t.classList.toggle("on", on);
+  t.setAttribute("aria-expanded", chipsOpen ? "true" : "false");
+  const def = CHIP_DEFS.find(c => c.k === chipKey);
+  document.getElementById("ct-txt").textContent = on && def ? def.label : "필터";
+  const arrow = t.lastElementChild;
+  if (arrow) arrow.textContent = chipsOpen ? "▴" : "▾";
 }
 // ===== 📅 마감일 파싱 =====
 // "12/24" · "2026-12-24" · "12.24" 등 → { key: "2026-12-24", label: "12/24(목)", ts, valid }
@@ -1490,6 +1600,8 @@ function renderChips() {
 // (마감일순 정렬에서는 맨 뒤, 날짜 필터에서는 '기타/미표시' 칩으로 모은다).
 const DEADLINE_NONE_KEY = "__none__";
 const DEADLINE_NONE_LABEL = "기타/미표시";
+const DEADLINE_PAST_KEY = "__past__";
+const DEADLINE_PAST_LABEL = "지난 마감";
 const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
 const _deadlineCache = new Map();
 function getDeadlineInfo(d) {
@@ -1524,24 +1636,37 @@ function getDeadlineInfo(d) {
   _deadlineCache.set(raw, info);
   return info;
 }
+// 마감 날짜 그룹 키: 오늘 이후 진행 중인 날짜는 "YYYY-MM-DD", 이미 지난 날짜는 전부 "__past__" 한 칩으로,
+// 날짜를 읽을 수 없는 항목은 "__none__" 칩으로 모은다.
 function deadlineGroupKey(item) {
   const info = getDeadlineInfo(item.d);
-  return info.valid ? info.key : DEADLINE_NONE_KEY;
+  if (!info.valid) return DEADLINE_NONE_KEY;
+  return info.ts < todayKey() ? DEADLINE_PAST_KEY : info.key;
 }
-// 마감일순: 마감 빠른 순. 동일 날짜면 경쟁률 낮은(당첨확률 높은) 순, 날짜 없는 항목은 맨 뒤
+// 마감일순: 진행 중인 마감이 빠른 순 → 지난 마감 → 날짜 없음. 같은 날짜면 경쟁률 낮은(당첨확률 높은) 순
 function compareDeadlineItems(a, b) {
   const da = getDeadlineInfo(a.d), db = getDeadlineInfo(b.d);
-  if (da.valid && db.valid) {
-    if (da.ts !== db.ts) return da.ts - db.ts;
-  } else if (da.valid !== db.valid) {
-    return da.valid ? -1 : 1;
-  }
+  const t0 = todayKey();
+  const pa = da.valid && da.ts < t0, pb = db.valid && db.ts < t0;
+  if (pa !== pb) return pa ? 1 : -1;            // 지난 마감은 진행 중인 날짜 뒤로
+  if (da.valid && db.valid && da.ts !== db.ts) return da.ts - db.ts;
+  if (da.valid !== db.valid) return da.valid ? -1 : 1;
   const ra = ratioOf(a), rb = ratioOf(b);
   if (ra !== null && rb !== null && ra !== rb) return ra - rb;
   if ((ra !== null) !== (rb !== null)) return ra !== null ? -1 : 1;
   return 0;
 }
+// 가로 스크롤 칩 줄에서 선택된 칩이 화면 밖으로 밀렸으면 보이도록 당긴다
+function keepActivePillVisible(el) {
+  const act = el.querySelector(".region-pill.active");
+  if (!act) return;
+  const er = el.getBoundingClientRect(), ar = act.getBoundingClientRect();
+  if (ar.left < er.left + 2 || ar.right > er.right - 2) {
+    el.scrollLeft += (ar.left - er.left) - Math.max(0, (er.width - ar.width) / 2);
+  }
+}
 // 📅 마감 날짜 필터 칩 — 지금 탭·지역·검색에 걸리는 항목(baseRows)에 실제로 있는 날짜만 그린다
+// 오늘 이후 진행 중인 날짜를 빠른 순으로 앞에 두고, 이미 지난 날짜는 맨 뒤 "지난 마감" 한 칩으로 묶는다.
 function renderDeadlineRow(baseRows) {
   const wrap = document.getElementById("deadline-wrap");
   const el = document.getElementById("deadline-row");
@@ -1549,39 +1674,48 @@ function renderDeadlineRow(baseRows) {
   const active = !showHidden;   // 숨긴 항목 보기 중에는 상태·칩 필터처럼 마감 필터도 잠시 끈다
   wrap.hidden = !active;
   if (!active) return;
+  const t0 = todayKey();
   const groups = new Map();
+  let pastN = 0, noneN = 0;
   for (const it of baseRows) {
     const info = getDeadlineInfo(it.d);
-    const k = info.valid ? info.key : DEADLINE_NONE_KEY;
-    let g = groups.get(k);
+    if (!info.valid) { noneN++; continue; }
+    if (info.ts < t0) { pastN++; continue; }
+    let g = groups.get(info.key);
     if (!g) {
-      g = { key: k, label: info.valid ? info.label : DEADLINE_NONE_LABEL, ts: info.valid ? info.ts : Infinity, n: 0 };
-      groups.set(k, g);
+      g = { key: info.key, label: info.label, ts: info.ts, n: 0 };
+      groups.set(info.key, g);
     }
     g.n++;
   }
-  const defs = Array.from(groups.values()).sort((a, b) => (a.ts === b.ts ? 0 : a.ts - b.ts));
+  const defs = Array.from(groups.values()).sort((a, b) => a.ts - b.ts);
+  const validKeys = new Set([""]);
+  for (const g of defs) validKeys.add(g.key);
+  if (pastN) validKeys.add(DEADLINE_PAST_KEY);
+  if (noneN) validKeys.add(DEADLINE_NONE_KEY);
   // 지금 탭·지역·검색 결과에 없는 날짜를 고른 상태라면 전체로 되돌린다
-  if (deadlineFilter && !groups.has(deadlineFilter)) deadlineFilter = "";
+  if (deadlineFilter && !validKeys.has(deadlineFilter)) deadlineFilter = "";
   const prevScroll = el.scrollLeft;
   el.innerHTML = "";
-  const mkBtn = (key, label, n, aria) => {
+  const mkBtn = (key, label, n, aria, extra) => {
     const b = document.createElement("button");
     b.type = "button";
     const on = deadlineFilter === key;
-    b.className = "region-pill deadline-pill" + (on ? " active" : "") + (key === DEADLINE_NONE_KEY ? " zero" : "");
+    b.className = "region-pill deadline-pill" + (on ? " active" : "") + (extra ? " " + extra : "");
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.setAttribute("aria-label", aria);
     b.innerHTML = esc(label) + '<span class="rn">' + n + "</span>";
     b.onclick = () => { deadlineFilter = on ? "" : key; renderList(); };
     return b;
   };
-  el.appendChild(mkBtn("", "전체", baseRows.length, "전체 마감일 " + baseRows.length + "건"));
+  el.appendChild(mkBtn("", "전체", baseRows.length, "전체 마감일 " + baseRows.length + "건", ""));
   for (const g of defs) {
-    const aria = (g.key === DEADLINE_NONE_KEY ? "마감일 기타·미표시" : g.label + " 마감") + " " + g.n + "건";
-    el.appendChild(mkBtn(g.key, g.label, g.n, aria));
+    el.appendChild(mkBtn(g.key, g.label, g.n, g.label + " 마감 " + g.n + "건", ""));
   }
+  if (pastN) el.appendChild(mkBtn(DEADLINE_PAST_KEY, DEADLINE_PAST_LABEL, pastN, "지난 마감 " + pastN + "건", "past"));
+  if (noneN) el.appendChild(mkBtn(DEADLINE_NONE_KEY, DEADLINE_NONE_LABEL, noneN, "마감일 기타·미표시 " + noneN + "건", "zero"));
   el.scrollLeft = prevScroll;
+  keepActivePillVisible(el);
 }
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1621,39 +1755,159 @@ function groupLabel(key, n, latest) {
   d.innerHTML = (isLatest ? "🆕 " : "") + esc(txt) + ' <span class="n">' + n + "건</span>";
   return d;
 }
+// ---- 공통 필터 헬퍼: 탭 숫자(renderSeg)와 목록(baseRows)·마감일 칩이 똑같은 기준을 쓰도록 한 곳에 모은다 ----
+function searchQuery() {
+  const el = document.getElementById("search");
+  return el ? (el.value || "").trim().toLowerCase() : "";
+}
+function matchQuery(item, q) {
+  if (!q) return true;
+  const hay = (item.name + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "")).toLowerCase();
+  return hay.includes(q);
+}
+function passesChip(item, key) {
+  if (!key || key === "all") return true;
+  if (key === "tag:payback") return !!item.payback;
+  if (key === "tag:tax") return !!item.tax;
+  if (key === "prob:high") { const r = ratioOf(item); return r !== null && r <= 5; }
+  if (key === "prob:mid") { const r = ratioOf(item); return r !== null && r > 5 && r <= 15; }
+  if (key.startsWith("cat:")) return item.cat === key.slice(4);
+  if (key.startsWith("ch:")) return item.ch === key.slice(3);
+  return true;
+}
+function inTab(item, tab) {
+  if (tab === "todo") return canPick(item);
+  if (tab === "done") return item.st === "done";
+  if (tab === "out") return outOfScope(item);
+  if (tab === "food") return isFoodVisit(item) && matchesRegion(item, regionKey);
+  return true;   // all / revu
+}
+function passesPicked(item) {
+  return sortMode !== "picked" || (canPick(item) && isPicked(item.id));
+}
+function tabSource(tab) {
+  return tab === "revu" ? ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu") : visibleItems();
+}
+// 탭 숫자 = 그 탭을 눌렀을 때 실제로 보게 되는 목록 수 (검색·칩·지역·정렬까지 같은 기준)
+function countTab(tab, q) {
+  return tabSource(tab).filter(x => matchQuery(x, q) && passesPicked(x) && (tab === "food" ? inTab(x, "food") : (inTab(x, tab) && passesChip(x, chipKey)))).length;
+}
+// ---- 카드 표시 정리 헬퍼 ----
+// 배지용 짧은 이동 문구: 괄호(거리·동명)와 뒤의 구 표시를 덜어낸다
+function shortWalk(item) {
+  let w = String(item.walk || "").trim();
+  if (!w) return "";
+  w = w.replace(/\s*\([^)]*\)/g, "").trim();
+  w = w.replace(/\s*·\s*[^·]+$/, "").trim();
+  return w;
+}
+// 제목에 이미 들어 있는 부제목(reward)은 숨긴다
+function normText(s) {
+  return String(s || "").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+}
+// 제목 아래 부제목(reward): 제목에 이미 들어 있으면 숨기고, 핵심 문구만 겹치면 괄호 안 추가 정보만 작게 남긴다
+function rewardDisplay(item) {
+  const raw = String(item.reward || "").trim();
+  if (!raw) return { text: "", extra: false };
+  const n = normText(item.name);
+  const r = normText(raw);
+  if (r.length >= 2 && n.includes(r)) return { text: "", extra: false };
+  const wo = normText(raw.replace(/\([^)]*\)/g, ""));
+  if (wo.length >= 4 && n.includes(wo)) {
+    const extras = (raw.match(/\([^)]*\)/g) || []).map(s => s.slice(1, -1).trim()).filter(Boolean);
+    return extras.length ? { text: extras.join(" · "), extra: true } : { text: "", extra: false };
+  }
+  return { text: raw, extra: false };
+}
+// ⭐ 별점: flag(없으면 실측 sp)에서 카카오·네이버를 뽑고, 둘 다 없으면 구글만 보여 준다
+function ratingsOf(item) {
+  const scan = (txt) => {
+    const out = {};
+    for (const name of ["카카오", "네이버", "구글"]) {
+      const m = txt.match(new RegExp(name + "\\s*(\\d+(?:\\.\\d+)?)(?![\\d.])"));
+      if (m) out[name] = m[1];
+    }
+    return out;
+  };
+  let r = scan(item.flag || "");
+  if (!r["카카오"] && !r["네이버"] && !r["구글"]) {
+    const spTxt = (item.sp || []).filter(s => /실측\)|평점 통과/.test(s)).join("  ");
+    r = scan(spTxt);
+  }
+  return r;
+}
+function ratingBadgeText(item) {
+  const r = ratingsOf(item);
+  const parts = [];
+  if (r["카카오"]) parts.push("카카오 " + r["카카오"]);
+  if (r["네이버"]) parts.push("네이버 " + r["네이버"]);
+  if (!parts.length && r["구글"]) parts.push("구글 " + r["구글"]);
+  return parts.join(" · ");
+}
+// flag 원문을 " · " 단위로 나누되 괄호 안은 자르지 않는다
+function splitFlagSegs(s) {
+  const out = [];
+  let cur = "", depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "(" || ch === "[" || ch === "（") depth++;
+    if (ch === ")" || ch === "]" || ch === "）") depth = Math.max(0, depth - 1);
+    if (depth === 0 && ch === "·") { out.push(cur); cur = ""; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+// 카드의 짧은 배지로 옮긴 내용(날짜·경쟁률·마감·도보·별점 등)을 덜고 남은 flag만 작은 메모로 남긴다
+function flagNote(item) {
+  const raw = String(item.flag || "").trim();
+  if (!raw) return "";
+  const d = String(item.d == null ? "" : item.d).trim();
+  const add = String(item.add || "").trim();
+  const aq = (item.a == null ? "" : item.a) + "/" + (item.q == null ? "" : item.q);
+  const walk = String(item.walk || "").trim();
+  const keep = [];
+  for (const seg of splitFlagSegs(raw)) {
+    const t = seg.replace(/\s+/g, " ").trim();
+    if (!t) continue;
+    if (/^(?:🆕|NEW|신규)\s*\d{1,2}\s*\/\s*\d{1,2}$/i.test(t)) continue;                 // 신규 12/23
+    if (add && (t === add || t === add + " 추가")) continue;                          // 12/23
+    if (/^\d+\s*\/\s*\d+\s*(?:명)?$/.test(t) && t.replace(/\s*명$/, "").replace(/\s/g, "") === aq) continue;   // 5/10
+    if (/^경쟁\s*[\d.,]+\s*:\s*1/.test(t)) continue;                                   // 경쟁 0.5:1
+    const mm = t.match(/^(\d{1,2}\s*\/\s*\d{1,2})\s*마감$/);                           // 12/29 마감
+    if (mm && d && mm[1].replace(/\s/g, "") === d.replace(/\s/g, "")) continue;
+    if (walk && walk.length > 1) {                                                     // 도보/역 문구
+      const nw = t.replace(/\s/g, ""), w2 = walk.replace(/\s/g, "");
+      if (nw === w2 || (nw.length >= 4 && (w2.includes(nw) || nw.includes(w2)))) continue;
+    }
+    if (/^(?:구글|카카오|네이버)\s*(?:평점\s*(?:없음|미확인)|[\d.]+)/.test(t)) continue;   // 별점 문구
+    if (/^(?:구글|카카오|네이버)(?:맵)?$/.test(t)) continue;                            // "카카오·네이버 평점 미확인"을 가른 조각
+    if (/^(?:카카오|네이버)\s*[·\/]\s*(?:카카오|네이버)\s*평점\s*미확인$/.test(t)) continue;
+    keep.push(t);
+  }
+  return keep.join(" · ");
+}
 function baseRows() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-  const sort = sortMode;
+  const q = searchQuery();
   // 숨긴 항목 보기 모드에서는 숨긴 것만 모아 보여 주고, 상태·칩 필터는 풀고 검색어만 적용
-  const src = showHidden ? hiddenItems() : (statusTab === "revu" ? ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu") : visibleItems());
+  const src = showHidden ? hiddenItems() : tabSource(statusTab);
   return src.filter(item => {
     if (!showHidden) {
       if (statusTab === "food") {
         // 🍽️ 맛집 방문형: 방문형 식당·카페만, 지역 필터(+검색·정렬)를 적용한다
-        if (!isFoodVisit(item)) return false;
-        if (!matchesRegion(item, regionKey)) return false;
+        if (!inTab(item, "food")) return false;
       } else {
-        if (statusTab === "todo" && !canPick(item)) return false;
-        if (statusTab === "done" && item.st !== "done") return false;
-        if (statusTab === "out" && !outOfScope(item)) return false;
-        if (chipKey === "tag:payback" && !item.payback) return false;
-        if (chipKey === "tag:tax" && !item.tax) return false;
-        if (chipKey === "prob:high") { const r = ratioOf(item); if (r === null || r > 5) return false; }
-        if (chipKey === "prob:mid") { const r = ratioOf(item); if (r === null || r <= 5 || r > 15) return false; }
-        if (chipKey.startsWith("cat:") && item.cat !== chipKey.slice(4)) return false;
-        if (chipKey.startsWith("ch:") && item.ch !== chipKey.slice(3)) return false;
+        if (!inTab(item, statusTab)) return false;
+        if (!passesChip(item, chipKey)) return false;
       }
-      if (sort === "picked" && !(canPick(item) && isPicked(item.id))) return false;
+      if (!passesPicked(item)) return false;
     }
-    if (q) {
-      const hay = (item.name + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "")).toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
+    return matchQuery(item, q);
   });
 }
 function renderList() {
   renderRegion();
+  const q = searchQuery();
   const sort = sortMode;
   let rows = baseRows();
   renderDeadlineRow(rows);   // 현재 탭·지역·검색 기준으로 마감 날짜 칩을 그리고, 사라진 날짜 선택은 해제
@@ -1750,7 +2004,7 @@ function renderList() {
       badges += '<span class="badge ' + (isNew ? "new" : "new13") + '">' + (isNew ? "🆕 " : "") + esc(item.add) + " 추가</span>";
     }
     badges += '<span class="badge ' + (item.ch === "av" ? "av" : "") + '">' + (CH_LABEL[item.ch] ? CH_LABEL[item.ch] + " · " : "") + esc(item.cat) + "</span>";
-    if (item.walk) badges += '<span class="badge visit">' + esc(item.walk) + "</span>";
+    if (item.walk) badges += '<span class="badge visit">' + esc(shortWalk(item)) + "</span>";
     badges += statusBadge(item);
     if (isHid) badges += '<span class="badge">숨김</span>';
     if (item.st !== "done" && isExpired(item)) badges += '<span class="badge expired">⌛ 마감 지남</span>';
@@ -1758,7 +2012,14 @@ function renderList() {
     if (item.alcReq) badges += '<span class="badge excl">⛔ 주류 필수</span>';
     if (item.faceNo) badges += '<span class="badge excl">⛔ 얼굴 노출 필수</span>';
     if (r !== null && r < 10) badges += '<span class="badge low">경쟁 ' + ratio + ":1</span>";
-    if (item.flag) badges += '<span class="badge warn">' + esc(item.flag) + "</span>";
+    const rateTxt = ratingBadgeText(item);
+    if (rateTxt) badges += '<span class="badge rate">⭐ ' + esc(rateTxt) + "</span>";
+    // 긴 flag 원문은 배지가 아니라 줄바꿈되는 작은 회색 메모로 내린다 (배지는 nowrap이라 길면 카드 밖으로 넘침)
+    const noteTxt = flagNote(item);
+    const dlInfo = getDeadlineInfo(item.d);
+    const t0 = todayKey();
+    const dlCls = dlInfo.valid ? (dlInfo.ts < t0 ? " past" : (dlInfo.ts === t0 ? " today" : "")) : "";
+    const rw = rewardDisplay(item);
 
     let box;
     if (item.st === "done") box = '<div class="pick done-box">✓</div>';
@@ -1770,10 +2031,12 @@ function renderList() {
         '<div class="body">' +
           '<div class="badges">' + badges + "</div>" +
           '<div class="name">' + esc(item.name) + "</div>" +
-          '<div class="reward">' + esc(item.reward) + "</div>" +
-          '<div class="meta"><span>' + (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + "명</span><span>마감 " + esc(item.d || "미정") + "</span><span>리뷰 " + esc(item.per || "—") + "</span></div>" +
+          (rw.text ? '<div class="reward' + (rw.extra ? " extra" : "") + '">' + (rw.extra ? "＋ " : "") + esc(rw.text) + "</div>" : "") +
+          '<div class="keyline"><span class="k-person">' + (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + '명</span><span class="sep">·</span><span class="k-dead' + dlCls + '">마감 ' + esc(item.d || "미정") + "</span></div>" +
+          (item.per ? '<div class="perline">' + esc(item.per) + "</div>" : "") +
           '<div class="mission">' + esc(item.m || "") + "</div>" +
           (item.hold ? '<div class="mission">⏳ ' + esc(item.hold) + "</div>" : "") +
+          (noteTxt ? '<div class="fnote">' + esc(noteTxt) + "</div>" : "") +
         "</div>" +
       "</div>" +
       '<div class="toggle-row"><span>' + (open ? "접기" : "상세 조건") + "</span>" +
@@ -1799,7 +2062,7 @@ function renderList() {
   }
 }
 
-document.getElementById("search").addEventListener("input", renderList);
+document.getElementById("search").addEventListener("input", () => { renderSeg(); renderList(); });
 document.getElementById("clear-btn").addEventListener("click", () => {
   if (!clearArmed) {
     if (pickedItems().length === 0) return;
@@ -1818,7 +2081,7 @@ document.getElementById("clear-btn").addEventListener("click", () => {
 function doRefresh() {
   const b1 = document.getElementById("refresh-btn");
   const b2 = document.getElementById("refresh-icon-btn");
-  if (b1) { b1.classList.add("spinning"); b1.textContent = "↻ 새로고침 중…"; }
+  if (b1) { b1.classList.add("spinning"); b1.textContent = "…"; }
   if (b2) { b2.classList.add("spinning"); }
   hideRevu = localStorage.getItem("hide_revu") === "1";
   sortMode = localStorage.getItem("sort_mode") || "deadline";
@@ -1840,6 +2103,10 @@ document.getElementById("hidden-pill").addEventListener("click", () => {
   showHidden = !showHidden;
   renderHiddenBar();
   renderList();
+});
+document.getElementById("chips-toggle").addEventListener("click", () => {
+  chipsOpen = !chipsOpen;
+  renderChips();
 });
 
 // (초기 렌더는 items.json 을 불러온 뒤 boot()에서 실행)
