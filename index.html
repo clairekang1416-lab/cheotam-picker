@@ -333,6 +333,8 @@
     color: #fff;
     opacity: 1;
   }
+  /* 📅 마감 날짜 필터 — 지역 칩과 같은 모양, 활성 색만 구분한다 */
+  .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); }
   .chips {
     display: flex;
     gap: 6px;
@@ -950,6 +952,10 @@
       <span class="region-label">📍 지역</span>
       <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 지역 선택"></div>
     </div>
+    <div id="deadline-wrap" class="region-wrap deadline-wrap" hidden>
+      <span class="region-label">📅 마감일</span>
+      <div id="deadline-row" class="region-row" role="group" aria-label="마감 날짜 선택"></div>
+    </div>
     <div id="chips" class="chips"></div>
     <div class="hidden-row">
       <button type="button" class="hidden-pill" id="hidden-pill" aria-pressed="false">
@@ -1133,13 +1139,14 @@ function matchesRegion(item, key) {
 let statusTab = "todo";       // todo | done | out | revu | food | all
 let chipKey = "all";
 let regionKey = "전체";       // 맛집 방문형 지역 필터 (기기 안에서만, 저장 안 함)
+let deadlineFilter = "";     // 📅 마감 날짜 필터: "YYYY-MM-DD" | "__none__" | ""(전체) (기기 안에서만, 저장 안 함)
 let clearArmed = false;
 let hideRevu = localStorage.getItem("hide_revu") === "1";   // 레뷰 빼고 보기 (본인이 마지막에 둔 상태 유지)
 let sortMode = localStorage.getItem("sort_mode") || "deadline";   // deadline | added | ratio | default | picked
 let showHidden = false;       // 숨긴 항목만 보기 (보기 모드라 기기에 저장하지 않음)
 const HIDDEN_PREFIX = "hidden_";   // 숨김 키: hidden_<id> (pick_<id> 와 분리)
 const SORT_DEFS = [
-  { k: "deadline", label: "마감임박" },
+  { k: "deadline", label: "마감일순" },
   { k: "added", label: "최근추가" },
   { k: "ratio", label: "🎯 당첨확률순" },
   { k: "applied", label: "📅 신청일순" },
@@ -1184,12 +1191,11 @@ function parseAdded(d) {
 }
 function todayKey() {
   const n = new Date();
-  const m = n.getMonth() + 1;
-  return (m < 6 ? m + 12 : m) * 100 + n.getDate();
+  return n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate();
 }
 function isExpired(item) {
-  const p = parseDeadline(item.d);
-  return p !== 9999 && p < todayKey();
+  const info = getDeadlineInfo(item.d);
+  return info.valid && info.ts < todayKey();
 }
 function isRuleExcluded(item) { return !!item.aiNo || !!item.alcReq || !!item.faceNo; }
 function ratioOf(item) {
@@ -1478,10 +1484,104 @@ function renderChips() {
     el.appendChild(btn);
   }
 }
-function parseDeadline(d) {
-  const m = parseInt(d.split("/")[0], 10);
-  const day = parseInt(d.split("/")[1], 10) || 0;
-  return (m < 6 ? m + 12 : m) * 100 + day;
+// ===== 📅 마감일 파싱 =====
+// "12/24" · "2026-12-24" · "12.24" 등 → { key: "2026-12-24", label: "12/24(목)", ts, valid }
+// 연도 없는 M/D는 6~12월 → 2026, 1~5월 → 2027. '상시'·미표시·빈 값·파싱 불가는 invalid
+// (마감일순 정렬에서는 맨 뒤, 날짜 필터에서는 '기타/미표시' 칩으로 모은다).
+const DEADLINE_NONE_KEY = "__none__";
+const DEADLINE_NONE_LABEL = "기타/미표시";
+const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+const _deadlineCache = new Map();
+function getDeadlineInfo(d) {
+  const raw = (d == null ? "" : String(d)).trim();
+  if (_deadlineCache.has(raw)) return _deadlineCache.get(raw);
+  let info = { key: "", label: DEADLINE_NONE_LABEL, ts: Infinity, valid: false };
+  if (raw) {
+    let y = 0, m = 0, day = 0;
+    let mm = raw.match(/^(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})$/);
+    if (mm) {
+      y = parseInt(mm[1], 10); m = parseInt(mm[2], 10); day = parseInt(mm[3], 10);
+    } else {
+      mm = raw.match(/^(\d{1,2})\s*[-./]\s*(\d{1,2})$/);
+      if (mm) {
+        m = parseInt(mm[1], 10); day = parseInt(mm[2], 10);
+        y = m < 6 ? 2027 : 2026;   // 연도 없는 M/D: 1~5월은 내년(2027), 6~12월은 올해(2026)
+      }
+    }
+    if (y && m >= 1 && m <= 12 && day >= 1 && day <= 31) {
+      const dt = new Date(y, m - 1, day);
+      if (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === day) {
+        const p2 = n => String(n).padStart(2, "0");
+        info = {
+          key: y + "-" + p2(m) + "-" + p2(day),
+          label: m + "/" + day + "(" + WEEKDAYS_KO[dt.getDay()] + ")",
+          ts: y * 10000 + m * 100 + day,
+          valid: true
+        };
+      }
+    }
+  }
+  _deadlineCache.set(raw, info);
+  return info;
+}
+function deadlineGroupKey(item) {
+  const info = getDeadlineInfo(item.d);
+  return info.valid ? info.key : DEADLINE_NONE_KEY;
+}
+// 마감일순: 마감 빠른 순. 동일 날짜면 경쟁률 낮은(당첨확률 높은) 순, 날짜 없는 항목은 맨 뒤
+function compareDeadlineItems(a, b) {
+  const da = getDeadlineInfo(a.d), db = getDeadlineInfo(b.d);
+  if (da.valid && db.valid) {
+    if (da.ts !== db.ts) return da.ts - db.ts;
+  } else if (da.valid !== db.valid) {
+    return da.valid ? -1 : 1;
+  }
+  const ra = ratioOf(a), rb = ratioOf(b);
+  if (ra !== null && rb !== null && ra !== rb) return ra - rb;
+  if ((ra !== null) !== (rb !== null)) return ra !== null ? -1 : 1;
+  return 0;
+}
+// 📅 마감 날짜 필터 칩 — 지금 탭·지역·검색에 걸리는 항목(baseRows)에 실제로 있는 날짜만 그린다
+function renderDeadlineRow(baseRows) {
+  const wrap = document.getElementById("deadline-wrap");
+  const el = document.getElementById("deadline-row");
+  if (!wrap || !el) return;
+  const active = !showHidden;   // 숨긴 항목 보기 중에는 상태·칩 필터처럼 마감 필터도 잠시 끈다
+  wrap.hidden = !active;
+  if (!active) return;
+  const groups = new Map();
+  for (const it of baseRows) {
+    const info = getDeadlineInfo(it.d);
+    const k = info.valid ? info.key : DEADLINE_NONE_KEY;
+    let g = groups.get(k);
+    if (!g) {
+      g = { key: k, label: info.valid ? info.label : DEADLINE_NONE_LABEL, ts: info.valid ? info.ts : Infinity, n: 0 };
+      groups.set(k, g);
+    }
+    g.n++;
+  }
+  const defs = Array.from(groups.values()).sort((a, b) => (a.ts === b.ts ? 0 : a.ts - b.ts));
+  // 지금 탭·지역·검색 결과에 없는 날짜를 고른 상태라면 전체로 되돌린다
+  if (deadlineFilter && !groups.has(deadlineFilter)) deadlineFilter = "";
+  const prevScroll = el.scrollLeft;
+  el.innerHTML = "";
+  const mkBtn = (key, label, n, aria) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const on = deadlineFilter === key;
+    b.className = "region-pill deadline-pill" + (on ? " active" : "") + (key === DEADLINE_NONE_KEY ? " zero" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", aria);
+    b.innerHTML = esc(label) + '<span class="rn">' + n + "</span>";
+    b.onclick = () => { deadlineFilter = on ? "" : key; renderList(); };
+    return b;
+  };
+  el.appendChild(mkBtn("", "전체", baseRows.length, "전체 마감일 " + baseRows.length + "건"));
+  for (const g of defs) {
+    const aria = (g.key === DEADLINE_NONE_KEY ? "마감일 기타·미표시" : g.label + " 마감") + " " + g.n + "건";
+    el.appendChild(mkBtn(g.key, g.label, g.n, aria));
+  }
+  el.scrollLeft = prevScroll;
 }
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1521,12 +1621,12 @@ function groupLabel(key, n, latest) {
   d.innerHTML = (isLatest ? "🆕 " : "") + esc(txt) + ' <span class="n">' + n + "건</span>";
   return d;
 }
-function renderList() {
-  renderRegion();
+function baseRows() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const sort = sortMode;
   // 숨긴 항목 보기 모드에서는 숨긴 것만 모아 보여 주고, 상태·칩 필터는 풀고 검색어만 적용
-  let rows = (showHidden ? hiddenItems() : (statusTab === "revu" ? ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu") : visibleItems())).filter(item => {
+  const src = showHidden ? hiddenItems() : (statusTab === "revu" ? ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu") : visibleItems());
+  return src.filter(item => {
     if (!showHidden) {
       if (statusTab === "food") {
         // 🍽️ 맛집 방문형: 방문형 식당·카페만, 지역 필터(+검색·정렬)를 적용한다
@@ -1551,8 +1651,17 @@ function renderList() {
     }
     return true;
   });
+}
+function renderList() {
+  renderRegion();
+  const sort = sortMode;
+  let rows = baseRows();
+  renderDeadlineRow(rows);   // 현재 탭·지역·검색 기준으로 마감 날짜 칩을 그리고, 사라진 날짜 선택은 해제
+  if (!showHidden && deadlineFilter) {
+    rows = rows.filter(item => deadlineGroupKey(item) === deadlineFilter);
+  }
   if (sort === "deadline") {
-    rows = [...rows].sort((a, b) => parseDeadline(a.d) - parseDeadline(b.d));
+    rows = [...rows].sort(compareDeadlineItems);
   } else if (sort === "ratio") {
     rows = [...rows].sort((a, b) => (a.a / a.q) - (b.a / b.q));
   } else if (sort === "added") {
