@@ -248,7 +248,7 @@
     gap: 2px;
   }
   @media (min-width: 640px) {
-    .seg { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .seg button {
     min-width: 0;
@@ -377,6 +377,20 @@
     box-shadow: var(--shadow);
   }
   .seg button.deliv-tab.on .n { opacity: 0.9; }
+  /* 🛵 배달 음식 탭 강조 */
+  .seg button.fd-tab { color: var(--amber); }
+  .seg button.fd-tab.on {
+    background: var(--amber);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .seg button.fd-tab.on .n { opacity: 0.9; }
+  /* 🛵 배달 음식 필터(유형·혜택·리뷰) — 지역 칩과 같은 모양, 활성 색만 구분 */
+  .fooddel-wrap .region-pill.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px var(--amber-soft);
+  }
   /* 📅 마감 날짜 필터 — 지역 칩과 같은 모양, 활성 색만 구분한다 */
   .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
   .deadline-pill.past { border-style: dashed; color: var(--muted); }
@@ -468,6 +482,8 @@
   .controls.food-mode #chips { display: none; }
   /* 배송형 보기에서는 종류 필터를 보여 주고 세부 칩은 숨긴다 */
   .controls.delivery-mode #chips { display: none; }
+  /* 🛵 배달 음식 보기에서는 유형·혜택·리뷰 필터를 보여 주고 세부 칩은 숨긴다 */
+  .controls.fooddel-mode #chips { display: none; }
   /* 레뷰 빼고 보기 스위치 */
   .revu-filter {
     display: flex;
@@ -659,6 +675,25 @@
   .badge.new13 { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
   .badge.expired { background: var(--surface-2); color: var(--muted); text-decoration: line-through; }
   .badge.excl { background: var(--rose-soft); color: var(--rose); font-weight: 700; }
+  /* 🛵 배달 음식 배지: 유형·혜택·리뷰·AI 불가(직접 작성) */
+  .badge.fdtype { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .badge.free { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+  .badge.sale { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
+  .badge.rev { background: var(--surface-2); color: var(--text); }
+  .badge.aiwarn { background: var(--amber-soft); color: var(--amber); font-weight: 800; }
+  .fdprice {
+    display: inline-block;
+    margin: 0 0 4px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 700;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
   .card.st-out { opacity: .78; }
   @media (prefers-color-scheme: dark) {
     .badge.av { background: #232A45; color: #A9B7F5; }
@@ -1097,6 +1132,18 @@
       <span class="region-label">📦 종류</span>
       <div id="delivery-row" class="region-row" role="group" aria-label="배송형 종류 선택"></div>
     </div>
+    <div id="fdtype-wrap" class="region-wrap fooddel-wrap" hidden>
+      <span class="region-label">🛵 유형</span>
+      <div id="fdtype-row" class="region-row" role="group" aria-label="배달 음식 유형 선택"></div>
+    </div>
+    <div id="fdbenefit-wrap" class="region-wrap fooddel-wrap" hidden>
+      <span class="region-label">🎁 혜택</span>
+      <div id="fdbenefit-row" class="region-row" role="group" aria-label="배달 음식 혜택 선택"></div>
+    </div>
+    <div id="fdreview-wrap" class="region-wrap fooddel-wrap" hidden>
+      <span class="region-label">📝 리뷰</span>
+      <div id="fdreview-row" class="region-row" role="group" aria-label="배달 음식 리뷰 유형 선택"></div>
+    </div>
     <div id="deadline-wrap" class="region-wrap deadline-wrap" hidden>
       <span class="region-label">📅 마감일</span>
       <div id="deadline-row" class="region-row" role="group" aria-label="마감 날짜 선택"></div>
@@ -1118,6 +1165,7 @@
         <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
         <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 거점별 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 📍 선릉역 20분 · 👭 연경이네 20분</b>(대중교통·도보 20분 이내, 여러 개 함께 선택 가능)와 <b>💄 더끌림(한남) 도보10분</b>(대중교통 없이 도보만 10분 이내), 또는 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
         <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
+        <p class="sub">🛵 <b>배달 음식</b> 탭에서는 배달·포장·기프티콘·배송 조리·밀키트 캠페인을 유형 · 혜택(무료형/할인형) · 리뷰(블로그/일반리뷰)로 모아 볼 수 있어요. 할인형은 정가·할인율·실결제가를 함께 보여 주고, <b>⚠️ AI 불가(직접 작성)</b> 캠페인은 배지로 표시해요.</p>
         <div class="stat-row" id="stats"></div>
         <div class="notice">
           🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
@@ -1201,6 +1249,7 @@
 ----------------------------------------------------------------*/
 // 목록 데이터는 items.json 단일 소스에서 불러온다 (loadItems)
 let ITEMS = [];
+let FOOD_ITEMS = [];             // 🛵 배달 음식 전용 배열 (items.json의 foodItems)
 let DATA_UPDATED_AT = "";
 let DATA_DONE_IDS = new Set();   // items.json 기준 신청완료 id (동기화 델타 계산용)
 
@@ -1333,7 +1382,49 @@ let dcatKey = "전체";
 function isDelivery(item) { return !!item && item.type === "배송"; }
 function passesDcat(item, key) { return !key || key === "전체" || item.dcat === key; }
 
-let statusTab = "todo";       // todo | done | out | revu | food | all
+// ===== 🛵 배달 음식 탭 (FOOD_ITEMS) =====
+// 유형(fdtype) · 혜택(benefit) · 리뷰(review) 3줄 필터. 배달 탭 항목은 items.json의 foodItems 배열에만 있다.
+const FOOD_CH_LABEL = {
+  dq: "디너의여왕", rvw: "리뷰웨이브", sc: "스타일씨", rn: "리뷰노트", popo: "포포몬", ej: "엔조잇",
+  pv: "파블로체험단", cloudreview: "클라우드리뷰", sol: "서울오빠", rp: "리뷰플레이스", chvu: "체험뷰",
+  tble: "티블", cherivu: "체리뷰", mr: "미블"
+};
+function foodChLabel(ch) { return FOOD_CH_LABEL[ch] || CH_LABEL[ch] || ch || ""; }
+const FD_TYPE_DEFS = [
+  { k: "배달·포장", label: "🛵 배달·포장" },
+  { k: "기프티콘·쿠폰", label: "🎫 기프티콘·쿠폰" },
+  { k: "배송 조리·밀키트", label: "🍱 배송 조리·밀키트" }
+];
+const FD_BENEFIT_DEFS = [
+  { k: "무료형", label: "🆓 무료형" },
+  { k: "할인형", label: "💸 할인형" }
+];
+const FD_REVIEW_DEFS = [
+  { k: "블로그", label: "📝 블로그" },
+  { k: "일반리뷰", label: "⭐ 일반리뷰" }
+];
+let fdTypeKey = "전체";
+let fdBenefitKey = "전체";
+let fdReviewKey = "전체";
+function fdTypeLabel(t) {
+  const d = FD_TYPE_DEFS.find(x => x.k === t);
+  return d ? d.label : (t || "배달 음식");
+}
+function visibleFood() {
+  return FOOD_ITEMS.filter(x => !isHidden(x.id) && (hideRevu ? x.ch !== "revu" : true));
+}
+function passesFdType(item) { return fdTypeKey === "전체" || item.fdtype === fdTypeKey; }
+function passesFdBenefit(item) { return fdBenefitKey === "전체" || item.benefit === fdBenefitKey; }
+function passesFdReview(item) { return fdReviewKey === "전체" || item.review === fdReviewKey; }
+function passesFdFilters(item) { return passesFdType(item) && passesFdBenefit(item) && passesFdReview(item); }
+function findAnyItem(id) { return ITEMS.find(x => x.id === id) || FOOD_ITEMS.find(x => x.id === id); }
+// 🛵 배달 음식은 인원 표시가 없는 캠페인(q=0)이 있어 '인원 미표시'로 적는다
+function personText(item) {
+  if (item.fdtype && !Number(item.q)) return "인원 미표시";
+  return (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + "명";
+}
+
+let statusTab = "todo";       // todo | done | out | revu | food | delivery | fooddel | all
 let chipKey = "all";
 let regionKey = "전체";       // 맛집 방문형 지역 필터 (기기 안에서만, 저장 안 함)
 let deadlineFilter = "";     // 📅 마감 날짜 필터: "YYYY-MM-DD" | "__past__" | "__none__" | ""(전체) (기기 안에서만, 저장 안 함)
@@ -1401,9 +1492,9 @@ function ratioOf(item) {
   const a = Number(item.a), q = Number(item.q);
   return (q > 0 && !isNaN(a) && !isNaN(q)) ? a / q : null;
 }
-function latestAddDate() {
+function latestAddDate(list) {
   let best = "";
-  for (const x of ITEMS) if (x.add && parseAdded(x.add) > parseAdded(best)) best = x.add;
+  for (const x of (list || ITEMS)) if (x.add && parseAdded(x.add) > parseAdded(best)) best = x.add;
   return best;
 }
 function setSort(k) {
@@ -1453,7 +1544,7 @@ function canPick(item) {
   return (item.st === "pending" || item.st === "blocked") && !isExpired(item) && !isRuleExcluded(item);
 }
 function togglePick(id) {
-  const item = ITEMS.find(x => x.id === id);
+  const item = findAnyItem(id);
   if (!item || !canPick(item)) return;
   if (isPicked(id)) localStorage.removeItem("pick_" + id);
   else localStorage.setItem("pick_" + id, "1");
@@ -1470,7 +1561,14 @@ function isHidden(id) {
   return localStorage.getItem(HIDDEN_PREFIX + id) === "1";
 }
 function hiddenItems() {
-  return ITEMS.filter(x => isHidden(x.id));
+  // 숨긴 항목 보기에는 숨긴 🛵 배달 음식(fd-…)도 함께 보인다 (같은 id 사본은 한 번만)
+  const seen = new Set();
+  const out = [];
+  for (const x of ITEMS.concat(FOOD_ITEMS)) {
+    if (seen.has(x.id)) continue;
+    if (isHidden(x.id)) { seen.add(x.id); out.push(x); }
+  }
+  return out;
 }
 function hiddenCount() {
   return hiddenItems().length;
@@ -1525,8 +1623,16 @@ function visibleItems() {
   return ITEMS.filter(x => (hideRevu ? x.ch !== "revu" : true) && !isHidden(x.id));
 }
 function pickedItems() {
-  // 숨긴 채널의 체크는 그대로 보관하고, 보이는 것만 센다
-  return visibleItems().filter(x => canPick(x) && isPicked(x.id));
+  // 숨긴 채널의 체크는 그대로 보관하고, 보이는 것만 센다. 🛵 배달 음식(FOOD_ITEMS)의 체크도 함께 센다(같은 id는 한 번만).
+  const seen = new Set();
+  const out = [];
+  for (const x of visibleItems()) {
+    if (canPick(x) && isPicked(x.id) && !seen.has(x.id)) { seen.add(x.id); out.push(x); }
+  }
+  for (const x of visibleFood()) {
+    if (canPick(x) && isPicked(x.id) && !seen.has(x.id)) { seen.add(x.id); out.push(x); }
+  }
+  return out;
 }
 function hiddenPickedCount() {
   if (!hideRevu) return 0;
@@ -1534,7 +1640,7 @@ function hiddenPickedCount() {
 }
 function hidPickCount() {
   // 숨긴 항목에 남아 있는 체크 (지우지 않고 보관만 한다는 뜻으로 알려 준다)
-  return ITEMS.filter(x => isHidden(x.id) && canPick(x) && isPicked(x.id)).length;
+  return hiddenItems().filter(x => canPick(x) && isPicked(x.id)).length;
 }
 function renderRevuFilter() {
   const btn = document.getElementById("revu-filter");
@@ -1612,6 +1718,7 @@ function renderStats() {
     '<span>· 기준 제외 <b>' + ruleCnt + '</b> · 마감 지남 <b>' + expiredCnt + '</b></span>' +
     '<span>· 신청완료 <b>' + done + '</b> (발표대기 <b>' + waitAnnCnt + '</b> · 기당첨 <b>' + wonCnt + '</b>)</span>' +
     '<span>· 레뷰 <b>' + revuCount() + '</b>' + (hideRevu ? " 숨김" : "") + (chs ? ' / ' + chs : '') + '</span>' +
+    '<span>· 🛵 배달 음식 <b>' + visibleFood().length + '</b></span>' +
     (hidden ? '<span class="hf">· 숨긴 레뷰에 체크 <b>' + hidden + '</b></span>' : '') +
     (hidPick ? '<span class="hf">· 숨긴 항목에 체크 <b>' + hidPick + '</b></span>' : '');
 }
@@ -1692,6 +1799,51 @@ function renderDelivery() {
   el.scrollLeft = prevScroll;
   keepActivePillVisible(el);
 }
+// 🛵 배달 음식 — 유형 · 혜택 · 리뷰 3줄 필터 (다른 줄의 선택도 반영한 건수를 보여 준다)
+function renderFoodDel() {
+  const controls = document.getElementById("controls");
+  const active = statusTab === "fooddel" && !showHidden;
+  if (controls) controls.classList.toggle("fooddel-mode", active);
+  const q = searchQuery();
+  const base = active
+    ? FOOD_ITEMS.filter(x => !isHidden(x.id) && (hideRevu ? x.ch !== "revu" : true) && matchQuery(x, q) && passesPicked(x))
+    : [];
+  const rows = [
+    { wrap: "fdtype-wrap", row: "fdtype-row", defs: FD_TYPE_DEFS, field: "fdtype", cur: fdTypeKey, set: v => { fdTypeKey = v; },
+      others: x => (fdBenefitKey === "전체" || x.benefit === fdBenefitKey) && (fdReviewKey === "전체" || x.review === fdReviewKey) },
+    { wrap: "fdbenefit-wrap", row: "fdbenefit-row", defs: FD_BENEFIT_DEFS, field: "benefit", cur: fdBenefitKey, set: v => { fdBenefitKey = v; },
+      others: x => (fdTypeKey === "전체" || x.fdtype === fdTypeKey) && (fdReviewKey === "전체" || x.review === fdReviewKey) },
+    { wrap: "fdreview-wrap", row: "fdreview-row", defs: FD_REVIEW_DEFS, field: "review", cur: fdReviewKey, set: v => { fdReviewKey = v; },
+      others: x => (fdTypeKey === "전체" || x.fdtype === fdTypeKey) && (fdBenefitKey === "전체" || x.benefit === fdBenefitKey) }
+  ];
+  for (const r of rows) {
+    const wrap = document.getElementById(r.wrap);
+    const el = document.getElementById(r.row);
+    if (!wrap || !el) continue;
+    wrap.hidden = !active;
+    if (!active) continue;
+    const prevScroll = el.scrollLeft;
+    el.innerHTML = "";
+    const pool = base.filter(r.others);
+    const keys = ["전체"].concat(r.defs.map(d => d.k));
+    for (const k of keys) {
+      const n = k === "전체" ? pool.length : pool.filter(x => x[r.field] === k).length;
+      const on = r.cur === k;
+      if (k !== "전체" && n === 0 && !on) continue;   // 빈 칩은 그리지 않는다 (선택 중이면 남겨 해제할 수 있게)
+      const def = r.defs.find(d => d.k === k);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "region-pill" + (on ? " active" : "") + (n === 0 ? " zero" : "");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", (k === "전체" ? "전체 " : (def ? def.label + " " : k + " ")) + n + "건");
+      b.innerHTML = esc(k === "전체" ? "전체" : (def ? def.label : k)) + '<span class="rn">' + n + "</span>";
+      b.onclick = () => { r.set(on ? "전체" : k); renderFoodDel(); renderSeg(); renderList(); };
+      el.appendChild(b);
+    }
+    el.scrollLeft = prevScroll;
+    keepActivePillVisible(el);
+  }
+}
 function renderSeg() {
   const el = document.getElementById("seg");
   el.innerHTML = "";
@@ -1703,6 +1855,7 @@ function renderSeg() {
     { k: "out", label: "제외·마감", n: countTab("out", q) },
     { k: "food", label: "🍽️ 맛집 방문형", n: countTab("food", q), cls: "food-tab" },
     { k: "delivery", label: "📦 배송형", n: countTab("delivery", q), cls: "deliv-tab" },
+    { k: "fooddel", label: "🛵 배달 음식", n: countTab("fooddel", q), cls: "fd-tab" },
     { k: "revu", label: "🔗 레뷰만", n: countTab("revu", q) },
     { k: "all", label: "전체", n: countTab("all", q) }
   ];
@@ -1763,6 +1916,17 @@ function renderFilterToggle() {
   if (statusTab === "delivery" && dcatKey !== "전체") {
     const dd = DCAT_DEFS.find(d => d.k === dcatKey);
     if (dd) parts.push(dd.label);
+  }
+  if (statusTab === "fooddel") {
+    if (fdTypeKey !== "전체") parts.push(fdTypeLabel(fdTypeKey));
+    if (fdBenefitKey !== "전체") {
+      const bd = FD_BENEFIT_DEFS.find(x => x.k === fdBenefitKey);
+      if (bd) parts.push(bd.label);
+    }
+    if (fdReviewKey !== "전체") {
+      const rd = FD_REVIEW_DEFS.find(x => x.k === fdReviewKey);
+      if (rd) parts.push(rd.label);
+    }
   }
   if (hideRevu) parts.push("레뷰 숨김");
   if (sortMode !== "deadline") {
@@ -1907,10 +2071,13 @@ function esc(s) {
 function detailHtml(item) {
   let h = "";
   h += '<div class="grp"><h4>제공 내역</h4><div class="kv">' + esc(item.g || item.reward) + "</div></div>";
+  if (item.price) h += '<div class="grp"><h4>가격</h4><div class="kv">' + esc(item.price) + "</div></div>";
   const r = ratioOf(item);
+  const aqTxt = (item.fdtype && !Number(item.q)) ? "인원 정보 미표시" : (((item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q)) + "명");
   h += '<div class="grp"><h4>일정 · 경쟁률</h4><div class="kv">' + esc(item.sch || ("마감 " + (item.d || "미정") + " · 리뷰 " + (item.per || "미정"))) +
-       ' · <b>' + (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + "명</b> (경쟁 " + (r !== null ? r.toFixed(1) + ':1' : "—") + ')</div></div>';
+       ' · <b>' + esc(aqTxt) + '</b> (경쟁 ' + (r !== null ? r.toFixed(1) + ':1' : "—") + ')</div></div>';
   h += '<div class="grp"><h4>분량·형식</h4><div class="kv">' + esc(item.m || "—") + "</div></div>";
+  if (item.ai) h += '<div class="grp"><h4>AI 불가</h4><div class="kv">⚠️ AI 불가(직접 작성) — AI 생성 리뷰 금지 문구가 있는 캠페인입니다. 직접 작성해야 합니다.</div></div>';
   if (item.hold) h += '<div class="grp"><h4>답 기다림 사유</h4><div class="kv">' + esc(item.hold) + "</div></div>";
   if (item.aiNo) h += '<div class="grp"><h4>제외 사유</h4><div class="kv">AI 사용 불가 캠페인 — 표시만 하고 신청하지 않습니다.</div></div>';
   if (item.alcReq) h += '<div class="grp"><h4>제외 사유</h4><div class="kv">주류 주문 필수·포함 캠페인 — 영구 제외 대상입니다.</div></div>';
@@ -1946,7 +2113,7 @@ function searchQuery() {
 }
 function matchQuery(item, q) {
   if (!q) return true;
-  const hay = (item.name + " " + (item.desc || "") + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "")).toLowerCase();
+  const hay = (item.name + " " + (item.desc || "") + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "") + " " + (item.fdtype || "") + " " + (item.benefit || "") + " " + (item.review || "")).toLowerCase();
   return hay.includes(q);
 }
 function passesChip(item, key) {
@@ -1965,16 +2132,22 @@ function inTab(item, tab) {
   if (tab === "out") return outOfScope(item);
   if (tab === "food") return isFoodVisit(item) && matchesRegion(item, regionKey) && matchesHubs(item);
   if (tab === "delivery") return isDelivery(item);
+  if (tab === "fooddel") return !!item.fdtype && passesFdFilters(item);
   return true;   // all / revu
 }
 function passesPicked(item) {
   return sortMode !== "picked" || (canPick(item) && isPicked(item.id));
 }
 function tabSource(tab) {
-  return tab === "revu" ? ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu") : visibleItems();
+  if (tab === "revu") return ITEMS.filter(x => !isHidden(x.id) && x.ch === "revu");
+  if (tab === "fooddel") return visibleFood();
+  return visibleItems();
 }
 // 탭 숫자 = 그 탭을 눌렀을 때 실제로 보게 되는 목록 수 (검색·칩·지역·정렬까지 같은 기준)
 function countTab(tab, q) {
+  if (tab === "fooddel") {
+    return visibleFood().filter(x => matchQuery(x, q) && passesPicked(x) && passesFdFilters(x)).length;
+  }
   return tabSource(tab).filter(x => matchQuery(x, q) && passesPicked(x) && (
     tab === "food" ? inTab(x, "food") :
     tab === "delivery" ? (inTab(x, "delivery") && passesDcat(x, dcatKey)) :
@@ -2078,6 +2251,10 @@ function flagNote(item) {
 }
 function baseRows() {
   const q = searchQuery();
+  if (!showHidden && statusTab === "fooddel") {
+    // 🛵 배달 음식: FOOD_ITEMS에서 유형·혜택·리뷰 필터(+검색·정렬)를 적용한다
+    return visibleFood().filter(x => matchQuery(x, q) && passesPicked(x) && passesFdFilters(x));
+  }
   // 숨긴 항목 보기 모드에서는 숨긴 것만 모아 보여 주고, 상태·칩 필터는 풀고 검색어만 적용
   const src = showHidden ? hiddenItems() : tabSource(statusTab);
   return src.filter(item => {
@@ -2101,6 +2278,7 @@ function baseRows() {
 function renderList() {
   renderRegion();
   renderDelivery();
+  renderFoodDel();
   renderFilterToggle();
   const q = searchQuery();
   const sort = sortMode;
@@ -2112,7 +2290,13 @@ function renderList() {
   if (sort === "deadline") {
     rows = [...rows].sort(compareDeadlineItems);
   } else if (sort === "ratio") {
-    rows = [...rows].sort((a, b) => (a.a / a.q) - (b.a / b.q));
+    rows = [...rows].sort((a, b) => {
+      const ra = ratioOf(a), rb = ratioOf(b);
+      if (ra === null && rb === null) return 0;
+      if (ra === null) return 1;
+      if (rb === null) return -1;
+      return ra - rb;
+    });
   } else if (sort === "added") {
     rows = [...rows].sort((a, b) =>
       (addRank(a) - addRank(b)) || (parseAdded(b.add) - parseAdded(a.add)));
@@ -2121,7 +2305,7 @@ function renderList() {
   } else if (sort === "announce") {
     rows = [...rows].sort((a, b) => parseMonthDay(getAnnDate(a)) - parseMonthDay(getAnnDate(b)));
   }
-  const latestAdd = latestAddDate();
+  const latestAdd = latestAddDate(statusTab === "fooddel" ? FOOD_ITEMS : ITEMS);
   const el = document.getElementById("list");
   el.innerHTML = "";
   if (rows.length === 0) {
@@ -2147,6 +2331,17 @@ function renderList() {
           : "배송형 캠페인이 없어요.");
       el.innerHTML = '<div class="empty">' + msg +
         (hideRevu ? "<br>레뷰 빼고 보기 중이라 레뷰 캠페인은 빠져 있어요." : "") + "</div>";
+    } else if (statusTab === "fooddel") {
+      const fparts = [];
+      if (fdTypeKey !== "전체") fparts.push(fdTypeLabel(fdTypeKey));
+      if (fdBenefitKey !== "전체") fparts.push(fdBenefitKey);
+      if (fdReviewKey !== "전체") fparts.push(fdReviewKey);
+      const msg = q
+        ? "‘" + esc(q) + "’ 검색어에 맞는 배달 음식 캠페인이 없어요."
+        : (fparts.length
+          ? "‘" + esc(fparts.join(" · ")) + "’ 조건의 배달 음식 캠페인이 없어요.<br>유형·혜택·리뷰 필터를 <b>전체</b>로 바꿔 보세요."
+          : "배달 음식 캠페인이 없어요.");
+      el.innerHTML = '<div class="empty">' + msg + "</div>";
     } else if (hideRevu) {
       el.innerHTML = '<div class="empty">레뷰를 빼면 조건에 맞는 캠페인이 없어요.<br>위 <b>레뷰 빼고 보기</b>를 끄면 레뷰 ' + revuCount() + '건이 다시 보여요.</div>';
     } else {
@@ -2210,7 +2405,17 @@ function renderList() {
       const isNew = item.add === latestAdd;
       badges += '<span class="badge ' + (isNew ? "new" : "new13") + '">' + (isNew ? "🆕 " : "") + esc(item.add) + " 추가</span>";
     }
-    badges += '<span class="badge ' + (item.ch === "av" ? "av" : "") + '">' + (CH_LABEL[item.ch] ? CH_LABEL[item.ch] + " · " : "") + esc(item.cat) + "</span>";
+    if (item.fdtype) {
+      // 🛵 배달 음식 카드: 채널 · 유형 · 혜택 · 리뷰 · AI 불가(직접 작성) 배지
+      badges += '<span class="badge' + (item.ch === "av" ? " av" : "") + '">' + esc(foodChLabel(item.ch)) + "</span>";
+      badges += '<span class="badge fdtype">' + esc(fdTypeLabel(item.fdtype)) + "</span>";
+      if (item.benefit) badges += '<span class="badge ' + (item.benefit === "할인형" ? "sale" : "free") + '">' + (item.benefit === "할인형" ? "💸 할인형" : "🆓 무료형") + "</span>";
+      if (item.review) badges += '<span class="badge rev">' + (item.review === "일반리뷰" ? "⭐ 일반리뷰" : "📝 블로그") + "</span>";
+      if (item.ai) badges += '<span class="badge aiwarn">⚠️ AI 불가(직접 작성)</span>';
+    } else {
+      badges += '<span class="badge ' + (item.ch === "av" ? "av" : "") + '">' + (CH_LABEL[item.ch] ? CH_LABEL[item.ch] + " · " : "") + esc(item.cat) + "</span>";
+      if (item.ai) badges += '<span class="badge aiwarn">⚠️ AI 불가(직접 작성)</span>';
+    }
     if (item.walk) badges += '<span class="badge visit">' + esc(shortWalk(item)) + "</span>";
     badges += statusBadge(item);
     if (isHid) badges += '<span class="badge">숨김</span>';
@@ -2239,8 +2444,9 @@ function renderList() {
           '<div class="badges">' + badges + "</div>" +
           '<div class="name">' + esc(item.name) + "</div>" +
           (item.desc ? '<div class="desc">' + esc(item.desc) + "</div>" : "") +
+          (item.fdtype && item.price ? '<div class="fdprice">' + esc(item.price) + "</div>" : "") +
           (rw.text ? '<div class="reward' + (rw.extra ? " extra" : "") + '">' + (rw.extra ? "＋ " : "") + esc(rw.text) + "</div>" : "") +
-          '<div class="keyline"><span class="k-person">' + (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + '명</span><span class="sep">·</span><span class="k-dead' + dlCls + '">마감 ' + esc(item.d || "미정") + "</span></div>" +
+          '<div class="keyline"><span class="k-person">' + esc(personText(item)) + '</span><span class="sep">·</span><span class="k-dead' + dlCls + '">마감 ' + esc(item.d || "미정") + "</span></div>" +
           (item.per ? '<div class="perline">' + esc(item.per) + "</div>" : "") +
           '<div class="mission">' + esc(item.m || "") + "</div>" +
           (item.hold ? '<div class="mission">⏳ ' + esc(item.hold) + "</div>" : "") +
@@ -2375,8 +2581,8 @@ function saveCustomItems(arr) {
 }
 
 function mergeCustomItems(arr) {
-  const existIds = new Set(ITEMS.map(x => x.id));
-  const existUrls = new Set(ITEMS.map(x => x.url).filter(Boolean));
+  const existIds = new Set(ITEMS.concat(FOOD_ITEMS).map(x => x.id));
+  const existUrls = new Set(ITEMS.concat(FOOD_ITEMS).map(x => x.url).filter(Boolean));
   let added = 0;
   for (const it of arr) {
     if (!it || !it.name) continue;
@@ -2395,7 +2601,10 @@ function currentStateDelta() {
   const initPicks = new Set(INITIAL_STATE.picks);
   const initHiddens = new Set(INITIAL_STATE.hiddens);
   const pa = [], pd = [], da = [], dd = [], ha = [], hd = [];
-  for (const it of ITEMS) {
+  const seenDelta = new Set();
+  const deltaItems = [];
+  for (const x of ITEMS.concat(FOOD_ITEMS)) { if (!seenDelta.has(x.id)) { seenDelta.add(x.id); deltaItems.push(x); } }
+  for (const it of deltaItems) {
     const id = it.id;
     const p = localStorage.getItem("pick_" + id) === "1";
     const d = it.st === "done";
@@ -2437,7 +2646,7 @@ async function pushSyncNow() {
 
 function applyRemoteState(d) {
   // 델타 형식(pa/pd/da/dd/ha/hd)과 (이전에 잠깐 쓴) 전체 스냅샷 형식(picks/dones/hiddens) 모두 읽는다
-  const hasId = new Set(ITEMS.map(x => x.id));
+  const hasId = new Set(ITEMS.concat(FOOD_ITEMS).map(x => x.id));
   for (let i = localStorage.length - 1; i >= 0; i--) {
     const k = localStorage.key(i);
     if (k && (k.startsWith("pick_") || k.startsWith("done_") || k.startsWith(HIDDEN_PREFIX))) localStorage.removeItem(k);
@@ -2517,23 +2726,23 @@ if (_origSetHideRevu) {
 // Add per-card 신청완료 toggle + clear aria-labels on cards
 function applyDoneOverrides() {
   // 이 기기에서 신청완료를 켜거나("1") 끈("0") 상태를 데이터의 st 위에 덮어쓴다
-  for (const it of ITEMS) {
+  for (const it of ITEMS.concat(FOOD_ITEMS)) {
     const v = localStorage.getItem("done_" + it.id);
     if (v === "1") it.st = "done";
     else if (v === "0" && it.st === "done") it.st = "pending";
   }
 }
 window.toggleDone = function(id) {
-  const item = ITEMS.find(x => x.id === id);
-  if (!item) return;
+  const items = ITEMS.concat(FOOD_ITEMS).filter(x => x.id === id);
+  if (!items.length) return;
   const cur = localStorage.getItem("done_" + id);
-  const isDone = cur === "1" || (cur !== "0" && item.st === "done");
+  const isDone = cur === "1" || (cur !== "0" && items.some(x => x.st === "done"));
   if (isDone) {
     localStorage.setItem("done_" + id, "0");
-    item.st = "pending";
+    items.forEach(x => { x.st = "pending"; });
   } else {
     localStorage.setItem("done_" + id, "1");
-    item.st = "done";
+    items.forEach(x => { x.st = "done"; });
   }
   renderStats(); renderSeg(); updateBar(); renderList();
   pushSyncNow();
@@ -2553,7 +2762,7 @@ if (_origRenderList) {
       if (hideBtn && title) hideBtn.setAttribute("aria-label", (hideBtn.classList.contains("restore") ? "복원: " : "숨기기: ") + title);
       const trRight = card.querySelector(".tr-right");
       if (trRight && !trRight.querySelector(".done-toggle-btn")) {
-        const item = ITEMS.find(x => x.id === card.dataset.id);
+        const item = findAnyItem(card.dataset.id);
         if (item) {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -2725,7 +2934,8 @@ async function loadItems() {
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
   ITEMS = Array.isArray(data) ? data : (data.items || []);
-  DATA_DONE_IDS = new Set(ITEMS.filter(x => x.st === "done").map(x => x.id));
+  FOOD_ITEMS = (!Array.isArray(data) && Array.isArray(data.foodItems)) ? data.foodItems : [];
+  DATA_DONE_IDS = new Set(ITEMS.concat(FOOD_ITEMS).filter(x => x.st === "done").map(x => x.id));
   DATA_UPDATED_AT = data.updatedAt || "";
   if (data.initial) {
     INITIAL_STATE = {
