@@ -696,6 +696,22 @@
     overflow-wrap: anywhere;
   }
   .card.st-done .name { color: var(--muted); }
+  /* 한 줄 설명(desc): 제품명 바로 아래 작은 회색 칩 */
+  .desc {
+    display: inline-block;
+    margin: 1px 0 4px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .card.st-done .desc { color: var(--muted); }
   .reward {
     font-size: 13px;
     color: var(--text);
@@ -1930,7 +1946,7 @@ function searchQuery() {
 }
 function matchQuery(item, q) {
   if (!q) return true;
-  const hay = (item.name + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "")).toLowerCase();
+  const hay = (item.name + " " + (item.desc || "") + " " + item.reward + " " + item.cat + " " + (item.walk || "") + " " + item.m + " " + (item.g || "")).toLowerCase();
   return hay.includes(q);
 }
 function passesChip(item, key) {
@@ -2222,6 +2238,7 @@ function renderList() {
         '<div class="body">' +
           '<div class="badges">' + badges + "</div>" +
           '<div class="name">' + esc(item.name) + "</div>" +
+          (item.desc ? '<div class="desc">' + esc(item.desc) + "</div>" : "") +
           (rw.text ? '<div class="reward' + (rw.extra ? " extra" : "") + '">' + (rw.extra ? "＋ " : "") + esc(rw.text) + "</div>" : "") +
           '<div class="keyline"><span class="k-person">' + (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + '명</span><span class="sep">·</span><span class="k-dead' + dlCls + '">마감 ' + esc(item.d || "미정") + "</span></div>" +
           (item.per ? '<div class="perline">' + esc(item.per) + "</div>" : "") +
