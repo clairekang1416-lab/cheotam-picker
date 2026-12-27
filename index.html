@@ -2071,7 +2071,7 @@ function esc(s) {
 function detailHtml(item) {
   let h = "";
   h += '<div class="grp"><h4>제공 내역</h4><div class="kv">' + esc(item.g || item.reward) + "</div></div>";
-  if (item.price) h += '<div class="grp"><h4>가격</h4><div class="kv">' + esc(item.price) + "</div></div>";
+  if (item.price && item.price !== (item.g || "")) h += '<div class="grp"><h4>가격</h4><div class="kv">' + esc(item.price) + "</div></div>";
   const r = ratioOf(item);
   const aqTxt = (item.fdtype && !Number(item.q)) ? "인원 정보 미표시" : (((item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q)) + "명");
   h += '<div class="grp"><h4>일정 · 경쟁률</h4><div class="kv">' + esc(item.sch || ("마감 " + (item.d || "미정") + " · 리뷰 " + (item.per || "미정"))) +
