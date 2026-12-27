@@ -20,6 +20,8 @@
     --amber-soft: #FEF3C7;
     --rose: #B42318;
     --rose-soft: #FEE4E2;
+    --green: #1E7B4F;
+    --green-soft: #E6F4EC;
     --shadow: 0 2px 8px rgba(31, 27, 22, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -38,6 +40,8 @@
       --amber-soft: #382A11;
       --rose: #FDA29B;
       --rose-soft: #3B1D1A;
+      --green: #2E9E6A;
+      --green-soft: #14301F;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
   }
@@ -601,7 +605,8 @@
   }
   .card.st-pending { border-left-color: var(--border); }
   .card.st-blocked { border-left-color: var(--amber); }
-  .card.st-done { border-left-color: var(--teal); }
+  /* 2026-12-28 신청완료(done) 카드: 초록 배경·초록 테두리 */
+  .card.st-done { background: var(--green-soft); border-color: var(--green); border-left-color: var(--green); }
   .card.st-skip { border-left-color: var(--rose); opacity: 0.78; }
   .card.checked { background: var(--accent-soft); border-color: var(--accent); }
   .card.checked.st-pending { border-left-color: var(--accent); }
@@ -634,10 +639,12 @@
     border-color: var(--accent);
   }
   .pick.done-box {
-    background: var(--teal);
-    border-color: var(--teal);
+    background: var(--green);
+    border-color: var(--green);
     cursor: default;
   }
+  /* 저장된 pick_* 체크가 남아 있는 신청완료 카드 — 체크 표시 유지 */
+  .pick.done-box.picked-ok { box-shadow: 0 0 0 2px var(--green-soft), 0 0 0 3.5px var(--green); }
   .pick.skip-box {
     background: var(--surface-2);
     border-color: var(--border);
@@ -667,7 +674,7 @@
   .badge.visit { background: var(--teal-soft); color: var(--teal); }
   .badge.warn { background: var(--amber-soft); color: var(--amber); }
   .badge.low { background: var(--accent-soft); color: var(--accent); }
-  .badge.done { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+  .badge.done { background: var(--green); color: #fff; font-weight: 800; }
   .badge.blocked { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
   .badge.skip { background: var(--rose-soft); color: var(--rose); font-weight: 700; }
   .badge.av { background: #EEF2FF; color: #3B4C9B; }
@@ -1055,9 +1062,9 @@
     margin-right: 6px;
   }
   .done-toggle-btn.on {
-    background: var(--teal-soft);
-    color: var(--teal);
-    border-color: var(--teal);
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
   }
   /* 2026-12-24 UI/UX — 헤더 다이어트 + 🏷️ 필터 접기 패널 */
   .compact-sub { margin: 0; font-size: 11.5px; color: var(--muted); }
@@ -1132,6 +1139,10 @@
       <span class="region-label">📦 종류</span>
       <div id="delivery-row" class="region-row" role="group" aria-label="배송형 종류 선택"></div>
     </div>
+    <div id="fdhub-wrap" class="region-wrap fooddel-wrap" hidden>
+      <span class="region-label">📍 거점</span>
+      <div id="fdhub-row" class="region-row" role="group" aria-label="배달 음식 거점 선택"></div>
+    </div>
     <div id="fdtype-wrap" class="region-wrap fooddel-wrap" hidden>
       <span class="region-label">🛵 유형</span>
       <div id="fdtype-row" class="region-row" role="group" aria-label="배달 음식 유형 선택"></div>
@@ -1164,8 +1175,8 @@
         <p class="sub"><b>체크박스</b>로 고르고 <b>카드</b>를 눌러 조건을 확인해요. 변경 사항은 클라우드와 양방향 동기화돼요.</p>
         <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
         <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 거점별 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 📍 선릉역 20분 · 👭 연경이네 20분</b>(대중교통·도보 20분 이내, 여러 개 함께 선택 가능)와 <b>💄 더끌림(한남) 도보10분</b>(대중교통 없이 도보만 10분 이내), 또는 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
-        <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
-        <p class="sub">🛵 <b>배달 음식</b> 탭에서는 배달·포장·기프티콘·배송 조리·밀키트 캠페인을 유형 · 혜택(무료형/할인형) · 리뷰(블로그/일반리뷰)로 모아 볼 수 있어요. 할인형은 정가·할인율·실결제가를 함께 보여 주고, <b>⚠️ AI 불가(직접 작성)</b> 캠페인은 배지로 표시해요.</p>
+        <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🎨 취미·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
+        <p class="sub">🛵 <b>배달 음식</b> 탭에서는 거점별(<b>전체(택배·쿠폰) · 🏠 우리 집 · 민형이네</b>)로 나누고, 배달·포장·기프티콘·배송 조리·밀키트 캠페인을 유형 · 혜택(무료형/할인형) · 리뷰(블로그/일반리뷰)로 모아 볼 수 있어요. 할인형은 정가·할인율·실결제가를 함께 보여 주고, <b>⚠️ AI 불가(직접 작성)</b> 캠페인은 배지로 표시해요.</p>
         <div class="stat-row" id="stats"></div>
         <div class="notice">
           🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
@@ -1376,6 +1387,7 @@ const DCAT_DEFS = [
   { k: "living", label: "🏠 리빙·생활" },
   { k: "fashion", label: "👗 패션·잡화" },
   { k: "digital", label: "📱 디지털·문구" },
+  { k: "hobby", label: "🎨 취미·문구" },
   { k: "etc", label: "🧩 기타" }
 ];
 let dcatKey = "전체";
@@ -1403,9 +1415,17 @@ const FD_REVIEW_DEFS = [
   { k: "블로그", label: "📝 블로그" },
   { k: "일반리뷰", label: "⭐ 일반리뷰" }
 ];
+// 🛵 배달 음식 하위 거점 — 전국 택배·밀키트·쿠폰(nationwide) / 매장 배달·포장은 거점별(home·minhyung)
+const FD_HUB_DEFS = [
+  { k: "nationwide", label: "전체(택배·쿠폰)", aria: "전체(택배·쿠폰) 배달 음식" },
+  { k: "home", label: "🏠 우리 집", aria: "우리 집(파크타워·서빙고로 69) 배달 음식", where: "🏠 우리 집(파크타워·서빙고로 69)" },
+  { k: "minhyung", label: "민형이네", aria: "민형이네(선정릉역) 배달 음식", where: "민형이네(선정릉역)" }
+];
+let fdHubKey = "nationwide";
 let fdTypeKey = "전체";
 let fdBenefitKey = "전체";
 let fdReviewKey = "전체";
+function fdHubDef(k) { return FD_HUB_DEFS.find(d => d.k === k) || FD_HUB_DEFS[0]; }
 function fdTypeLabel(t) {
   const d = FD_TYPE_DEFS.find(x => x.k === t);
   return d ? d.label : (t || "배달 음식");
@@ -1413,10 +1433,14 @@ function fdTypeLabel(t) {
 function visibleFood() {
   return FOOD_ITEMS.filter(x => !isHidden(x.id) && (hideRevu ? x.ch !== "revu" : true));
 }
+function passesFdHub(item) {
+  if (item.hub) return item.hub === fdHubKey;
+  return fdHubKey === "nationwide";   // hub 미표시는 전국 택배·쿠폰으로 본다
+}
 function passesFdType(item) { return fdTypeKey === "전체" || item.fdtype === fdTypeKey; }
 function passesFdBenefit(item) { return fdBenefitKey === "전체" || item.benefit === fdBenefitKey; }
 function passesFdReview(item) { return fdReviewKey === "전체" || item.review === fdReviewKey; }
-function passesFdFilters(item) { return passesFdType(item) && passesFdBenefit(item) && passesFdReview(item); }
+function passesFdFilters(item) { return passesFdHub(item) && passesFdType(item) && passesFdBenefit(item) && passesFdReview(item); }
 function findAnyItem(id) { return ITEMS.find(x => x.id === id) || FOOD_ITEMS.find(x => x.id === id); }
 // 🛵 배달 음식은 인원 표시가 없는 캠페인(q=0)이 있어 '인원 미표시'로 적는다
 function personText(item) {
@@ -1799,22 +1823,53 @@ function renderDelivery() {
   el.scrollLeft = prevScroll;
   keepActivePillVisible(el);
 }
-// 🛵 배달 음식 — 유형 · 혜택 · 리뷰 3줄 필터 (다른 줄의 선택도 반영한 건수를 보여 준다)
+// 🛵 배달 음식 — 거점 · 유형 · 혜택 · 리뷰 필터 (다른 줄의 선택도 반영한 건수를 보여 준다)
 function renderFoodDel() {
   const controls = document.getElementById("controls");
   const active = statusTab === "fooddel" && !showHidden;
   if (controls) controls.classList.toggle("fooddel-mode", active);
   const q = searchQuery();
-  const base = active
+  const baseAll = active
     ? FOOD_ITEMS.filter(x => !isHidden(x.id) && (hideRevu ? x.ch !== "revu" : true) && matchQuery(x, q) && passesPicked(x))
     : [];
+  // 다른 줄(거점·유형·혜택·리뷰)의 현재 선택을 반영하는 헬퍼 — skip 한 줄만 빼고 검사한다
+  const passOthers = (x, skip) => (
+    (skip === "hub" || passesFdHub(x)) &&
+    (skip === "fdtype" || fdTypeKey === "전체" || x.fdtype === fdTypeKey) &&
+    (skip === "benefit" || fdBenefitKey === "전체" || x.benefit === fdBenefitKey) &&
+    (skip === "review" || fdReviewKey === "전체" || x.review === fdReviewKey)
+  );
+  // 1) 📍 거점 줄 — 3개 칩을 0건이어도 항상 보여 준다 (민형이네·우리 집 0건 빈 상태 안내로 이어짐)
+  const hubWrap = document.getElementById("fdhub-wrap");
+  const hubEl = document.getElementById("fdhub-row");
+  if (hubWrap && hubEl) {
+    hubWrap.hidden = !active;
+    if (active) {
+      const prevScroll = hubEl.scrollLeft;
+      hubEl.innerHTML = "";
+      if (!FD_HUB_DEFS.some(d => d.k === fdHubKey)) fdHubKey = "nationwide";
+      const hubPool = baseAll.filter(x => passOthers(x, "hub"));
+      for (const h of FD_HUB_DEFS) {
+        const n = hubPool.filter(x => (x.hub ? x.hub === h.k : h.k === "nationwide")).length;
+        const on = fdHubKey === h.k;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "region-pill" + (on ? " active" : "") + (n === 0 ? " zero" : "");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", h.aria + " " + n + "건");
+        b.innerHTML = esc(h.label) + '<span class="rn">' + n + "</span>";
+        b.onclick = () => { fdHubKey = h.k; renderFoodDel(); renderSeg(); renderList(); };
+        hubEl.appendChild(b);
+      }
+      hubEl.scrollLeft = prevScroll;
+      keepActivePillVisible(hubEl);
+    }
+  }
+  const base = baseAll.filter(passesFdHub);
   const rows = [
-    { wrap: "fdtype-wrap", row: "fdtype-row", defs: FD_TYPE_DEFS, field: "fdtype", cur: fdTypeKey, set: v => { fdTypeKey = v; },
-      others: x => (fdBenefitKey === "전체" || x.benefit === fdBenefitKey) && (fdReviewKey === "전체" || x.review === fdReviewKey) },
-    { wrap: "fdbenefit-wrap", row: "fdbenefit-row", defs: FD_BENEFIT_DEFS, field: "benefit", cur: fdBenefitKey, set: v => { fdBenefitKey = v; },
-      others: x => (fdTypeKey === "전체" || x.fdtype === fdTypeKey) && (fdReviewKey === "전체" || x.review === fdReviewKey) },
-    { wrap: "fdreview-wrap", row: "fdreview-row", defs: FD_REVIEW_DEFS, field: "review", cur: fdReviewKey, set: v => { fdReviewKey = v; },
-      others: x => (fdTypeKey === "전체" || x.fdtype === fdTypeKey) && (fdBenefitKey === "전체" || x.benefit === fdBenefitKey) }
+    { wrap: "fdtype-wrap", row: "fdtype-row", key: "fdtype", defs: FD_TYPE_DEFS, field: "fdtype", cur: fdTypeKey, set: v => { fdTypeKey = v; } },
+    { wrap: "fdbenefit-wrap", row: "fdbenefit-row", key: "benefit", defs: FD_BENEFIT_DEFS, field: "benefit", cur: fdBenefitKey, set: v => { fdBenefitKey = v; } },
+    { wrap: "fdreview-wrap", row: "fdreview-row", key: "review", defs: FD_REVIEW_DEFS, field: "review", cur: fdReviewKey, set: v => { fdReviewKey = v; } }
   ];
   for (const r of rows) {
     const wrap = document.getElementById(r.wrap);
@@ -1824,7 +1879,7 @@ function renderFoodDel() {
     if (!active) continue;
     const prevScroll = el.scrollLeft;
     el.innerHTML = "";
-    const pool = base.filter(r.others);
+    const pool = base.filter(x => passOthers(x, r.key));
     const keys = ["전체"].concat(r.defs.map(d => d.k));
     for (const k of keys) {
       const n = k === "전체" ? pool.length : pool.filter(x => x[r.field] === k).length;
@@ -1918,6 +1973,10 @@ function renderFilterToggle() {
     if (dd) parts.push(dd.label);
   }
   if (statusTab === "fooddel") {
+    if (fdHubKey !== "nationwide") {
+      const hd = FD_HUB_DEFS.find(x => x.k === fdHubKey);
+      if (hd) parts.push(hd.label);
+    }
     if (fdTypeKey !== "전체") parts.push(fdTypeLabel(fdTypeKey));
     if (fdBenefitKey !== "전체") {
       const bd = FD_BENEFIT_DEFS.find(x => x.k === fdBenefitKey);
@@ -2336,11 +2395,12 @@ function renderList() {
       if (fdTypeKey !== "전체") fparts.push(fdTypeLabel(fdTypeKey));
       if (fdBenefitKey !== "전체") fparts.push(fdBenefitKey);
       if (fdReviewKey !== "전체") fparts.push(fdReviewKey);
-      const msg = q
-        ? "‘" + esc(q) + "’ 검색어에 맞는 배달 음식 캠페인이 없어요."
-        : (fparts.length
-          ? "‘" + esc(fparts.join(" · ")) + "’ 조건의 배달 음식 캠페인이 없어요.<br>유형·혜택·리뷰 필터를 <b>전체</b>로 바꿔 보세요."
-          : "배달 음식 캠페인이 없어요.");
+      const hdef = fdHubDef(fdHubKey);
+      let msg;
+      if (q) msg = "‘" + esc(q) + "’ 검색어에 맞는 배달 음식 캠페인이 없어요.";
+      else if (fparts.length) msg = "‘" + esc(fparts.join(" · ")) + "’ 조건의 배달 음식 캠페인이 없어요.<br>유형·혜택·리뷰 필터를 <b>전체</b>로 바꿔 보세요.";
+      else if (hdef.where) msg = "‘" + esc(hdef.where) + "’ 거점에 맞는 배달 음식 캠페인이 없어요.<br>다른 거점을 고르거나 <b>전체(택배·쿠폰)</b>을 눌러 보세요.";
+      else msg = "배달 음식 캠페인이 없어요.";
       el.innerHTML = '<div class="empty">' + msg + "</div>";
     } else if (hideRevu) {
       el.innerHTML = '<div class="empty">레뷰를 빼면 조건에 맞는 캠페인이 없어요.<br>위 <b>레뷰 빼고 보기</b>를 끄면 레뷰 ' + revuCount() + '건이 다시 보여요.</div>';
@@ -2392,13 +2452,14 @@ function renderList() {
     }
     const pickable = canPick(item);
     const picked = pickable && isPicked(item.id);
+    const pickedOk = item.st === "done" && isPicked(item.id);   // 저장된 pick_* 체크 유지(신청완료 카드)
     const open = openSet.has(item.id);
     const isHid = isHidden(item.id);
     const r = ratioOf(item);
     const ratio = r !== null ? r.toFixed(1) : "—";
     const card = document.createElement("div");
     card.dataset.id = item.id;
-    card.className = "card st-" + item.st + (picked ? " checked" : "") + (isHid ? " is-hidden" : "") + (outOfScope(item) ? " st-out" : "");
+    card.className = "card st-" + item.st + (picked ? " checked" : "") + (pickedOk ? " picked-ok" : "") + (isHid ? " is-hidden" : "") + (outOfScope(item) ? " st-out" : "");
 
     let badges = "";
     if (item.add) {
@@ -2434,7 +2495,7 @@ function renderList() {
     const rw = rewardDisplay(item);
 
     let box;
-    if (item.st === "done") box = '<div class="pick done-box">✓</div>';
+    if (item.st === "done") box = '<div class="pick done-box' + (pickedOk ? " picked-ok" : "") + '">✓</div>';
     else if (item.st === "skip" || !pickable) box = '<div class="pick skip-box">×</div>';
     else box = '<button type="button" class="pick" aria-label="선택">' + (picked ? "✓" : "") + "</button>";
 
@@ -2485,7 +2546,10 @@ document.getElementById("clear-btn").addEventListener("click", () => {
     return;
   }
   for (const item of visibleItems()) {
-    localStorage.removeItem("pick_" + item.id);
+    if (item.st === "pending" || item.st === "blocked") localStorage.removeItem("pick_" + item.id);
+  }
+  for (const item of visibleFood()) {
+    if (item.st === "pending" || item.st === "blocked") localStorage.removeItem("pick_" + item.id);
   }
   clearArmed = false;
   updateBar();
