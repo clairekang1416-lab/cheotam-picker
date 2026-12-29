@@ -368,6 +368,11 @@
     box-shadow: 0 0 0 2px var(--teal-soft);
   }
   .region-pill.hub.active .rn { background: rgba(255, 255, 255, 0.25); color: #fff; }
+  /* 📍 내 거점(20분권) 전용 줄 — 5개 칩을 항상 모두 줄바꿈으로 보여 주고, 동네·지역 가로 스크롤 줄과 분리한다 */
+  .region-wrap.food-wrap { flex-direction: column; align-items: stretch; gap: 5px; }
+  .food-wrap .hub-line,
+  .food-wrap .region-line { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+  .hub-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 auto; min-width: 0; }
   /* 📦 배송형 종류 필터 — 지역 칩과 같은 모양, 활성 색만 구분 */
   .delivery-wrap .region-pill.active {
     background: var(--accent);
@@ -1187,9 +1192,15 @@
       <span class="region-label">✅ 완료</span>
       <div id="ast-row" class="region-row" role="group" aria-label="신청완료 결과 필터 (전체·조치 필요·당첨·대기·탈락)"></div>
     </div>
-    <div id="region-wrap" class="region-wrap" hidden>
-      <span class="region-label">📍 거점·지역</span>
-      <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 거점·지역 선택"></div>
+    <div id="region-wrap" class="region-wrap food-wrap" hidden>
+      <div class="hub-line">
+        <span class="region-label">📍 내 거점 (20분권)</span>
+        <div id="hub-chips" class="hub-chips" role="group" aria-label="맛집 방문형 내 거점 (20분권) 선택"></div>
+      </div>
+      <div class="region-line">
+        <span class="region-label">📍 동네·지역</span>
+        <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 지역 선택"></div>
+      </div>
     </div>
     <div id="delivery-wrap" class="region-wrap delivery-wrap" hidden>
       <span class="region-label">📦 종류</span>
@@ -1230,7 +1241,7 @@
         <summary>📊 통계 · 사용 안내</summary>
         <p class="sub"><b>체크박스</b>로 고르고 <b>카드</b>를 눌러 조건을 확인해요. 변경 사항은 클라우드와 양방향 동기화돼요.</p>
         <p class="sub">➕ <b>캠페인 추가</b>나 <b>여러 개 붙여넣기</b>로 네이버 브랜드커넥트·쇼핑커넥트 등 새 공고도 바로 넣을 수 있어요.</p>
-        <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 거점별 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 📍 선릉역 20분 · 👭 연경이네 20분</b>(대중교통·도보 20분 이내, 여러 개 함께 선택 가능)와 <b>💄 더끌림(한남) 도보10분</b>(대중교통 없이 도보만 10분 이내), 또는 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
+        <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 <b>📍 내 거점 (20분권)</b> 전용 줄의 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 민형이네 20분 · 👭 연경이네 20분 · 💄 더끌림(한남) 도보10분</b> 칩(5개 항상 표시, 여러 개 함께 선택 가능, 더끌림은 대중교통 없이 도보만 10분 이내)과 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
         <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🎨 취미·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
         <p class="sub">🛵 <b>배달 음식</b> 탭에서는 거점별(<b>전체(택배·쿠폰) · 🏠 우리 집 · 민형이네</b>)로 나누고, 배달·포장·기프티콘·배송 조리·밀키트 캠페인을 유형 · 혜택(무료형/할인형) · 리뷰(블로그/일반리뷰)로 모아 볼 수 있어요. 할인형은 정가·할인율·실결제가를 함께 보여 주고, <b>⚠️ AI 불가(직접 작성)</b> 캠페인은 배지로 표시해요.</p>
         <p class="sub">✅ <b>신청완료</b> 탭에서는 결과별로(<b>전체 · 🚨 조치 필요 · 🎉 당첨 · ⏳ 대기 · ❌ 탈락</b>) 한 번에 걸러 볼 수 있어요. 조치 필요 카드는 해야 할 일 안내를 함께 보여 주고, 탈락 카드는 짙은 회색에 취소선으로 표시해요.</p>
@@ -1428,7 +1439,7 @@ function matchesRegion(item, key) {
 const HUB_DEFS = [
   { k: "park", label: "🏠 파크타워 20분", aria: "파크타워 20분" },
   { k: "church", label: "⛪ 영락교회 20분", aria: "영락교회 20분" },
-  { k: "seolleung", label: "📍 선릉역 20분", aria: "선릉역 20분" },
+  { k: "seolleung", label: "민형이네 20분", aria: "민형이네 20분" },
   { k: "yeon", label: "👭 연경이네 20분", aria: "연경이네 20분" },
   { k: "dk", label: "💄 더끌림(한남) 도보10분", aria: "더끌림 한남 도보 10분" }
 ];
@@ -1839,7 +1850,9 @@ function renderRegion() {
   const food = visibleItems().filter(isFoodVisit);
   const prevScroll = el.scrollLeft;      // 칩을 눌러 다시 그릴 때 가로 스크롤이 맨 앞으로 되돌아가지 않게 (선택한 지역이 보이도록)
   el.innerHTML = "";
-  const mkPill = (label, n, on, cls, aria, onclick) => {
+  const hubEl = document.getElementById("hub-chips");
+  if (hubEl) hubEl.innerHTML = "";
+  const mkPill = (parent, label, n, on, cls, aria, onclick) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "region-pill" + (cls ? " " + cls : "") + (on ? " active" : "") + (n === 0 ? " zero" : "");
@@ -1847,16 +1860,16 @@ function renderRegion() {
     b.setAttribute("aria-label", aria);
     b.innerHTML = esc(label) + '<span class="rn">' + n + "</span>";
     b.onclick = onclick;
-    el.appendChild(b);
+    parent.appendChild(b);
   };
   // 전체 — 거점·지역 선택 모두 해제
-  mkPill("전체", food.length, regionKey === "전체" && hubKeys.size === 0, "", "전체 거점·지역 맛집 방문형 " + food.length + "건", () => {
+  mkPill(el, "전체", food.length, regionKey === "전체" && hubKeys.size === 0, "", "전체 거점·지역 맛집 방문형 " + food.length + "건", () => {
     regionKey = "전체"; hubKeys.clear(); renderRegion(); renderSeg(); renderList();
   });
-  // 거점 5곳 — 개별 토글(여러 개 함께 켜면 어느 한 거점에라도 해당하는 것만)
+  // 📍 내 거점 (20분권) 5곳 — 전용 줄(#hub-chips)에 항상 모두 표시, 개별 토글(여러 개 함께 켜면 어느 한 거점에라도 해당하는 것만)
   for (const h of HUB_DEFS) {
     const n = food.filter(x => (x.hubs || []).includes(h.k)).length;
-    mkPill(h.label, n, hubKeys.has(h.k), "hub", h.aria + " 맛집 방문형 " + n + "건", () => {
+    mkPill(hubEl || el, h.label, n, hubKeys.has(h.k), "hub", h.aria + " 맛집 방문형 " + n + "건", () => {
       if (hubKeys.has(h.k)) hubKeys.delete(h.k); else hubKeys.add(h.k);
       regionKey = "전체";
       renderRegion(); renderSeg(); renderList();
@@ -1866,7 +1879,7 @@ function renderRegion() {
   for (const r of REGION_DEFS) {
     if (r.k === "전체") continue;
     const n = r.re ? food.filter(x => r.re.test(regionText(x))).length : food.length;
-    mkPill(r.label, n, hubKeys.size === 0 && regionKey === r.k, "", r.k + " 지역 맛집 방문형 " + n + "건", () => {
+    mkPill(el, r.label, n, hubKeys.size === 0 && regionKey === r.k, "", r.k + " 지역 맛집 방문형 " + n + "건", () => {
       regionKey = r.k; hubKeys.clear(); renderRegion(); renderSeg(); renderList();
     });
   }
