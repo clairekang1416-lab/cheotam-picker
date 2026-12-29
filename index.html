@@ -399,6 +399,12 @@
   .deadline-wrap .region-pill.active { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
   .deadline-pill.past { border-style: dashed; color: var(--muted); }
   .deadline-pill.past.active { color: #fff; }
+  /* ✅ 완료 결과 필터 칩 — 지역 칩과 같은 모양, 활성 색은 짙은 회색.
+     5개 칩이 전부 한 번에 보이도록(원탭) 좌우 스크롤 대신 줄바꿈한다 */
+  .ast-wrap { align-items: flex-start; }
+  .ast-wrap .region-label { padding-top: 5px; }
+  .ast-wrap .region-row { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; }
+  .ast-wrap .region-pill.active { background: #374151; border-color: #374151; box-shadow: 0 0 0 2px var(--surface-2); }
   .chips {
     display: flex;
     gap: 5px;
@@ -607,6 +613,27 @@
   .card.st-blocked { border-left-color: var(--amber); }
   /* 2026-12-28 신청완료(done) 카드: 초록 배경·초록 테두리 */
   .card.st-done { background: var(--green-soft); border-color: var(--green); border-left-color: var(--green); }
+  /* 2026-12-29 — 신청완료 카드 점검 결과별 강조: 당첨(초록) · 조치 필요(주황/빨강) · 탈락(짙은 회색 #2e3238 + 취소선) */
+  .card.st-done.ast-selected { background: #D7F0E3; border-color: var(--green); border-left-color: var(--green); }
+  .card.st-done.ast-action_required { background: #FFF1E0; border-color: #C2410C; border-left-color: #C2410C; }
+  .card.st-done.ast-action_required .name { color: var(--text); }
+  .card.st-done.ast-rejected { background: #2e3238; border-color: #2e3238; border-left-color: #6B7280; }
+  .card.st-done.ast-rejected .name { color: #F3F4F6; text-decoration: line-through; text-decoration-color: #9CA3AF; }
+  .card.st-done.ast-rejected .desc,
+  .card.st-done.ast-rejected .reward,
+  .card.st-done.ast-rejected .perline,
+  .card.st-done.ast-rejected .mission,
+  .card.st-done.ast-rejected .fnote { color: #9CA3AF; }
+  .card.st-done.ast-rejected .keyline { color: #D1D5DB; }
+  .card.st-done.ast-rejected .keyline .sep { color: #9CA3AF; }
+  .card.st-done.ast-rejected .keyline .k-dead { color: #9CA3AF; }
+  .card.st-done.ast-rejected .toggle-row { color: #D1D5DB; border-top-color: #4B5563; }
+  .card.st-done.ast-rejected .badge { background: #3A4048; color: #D1D5DB; }
+  .card.st-done.ast-rejected .badge.done { background: #4B5563; color: #F3F4F6; }
+  .card.st-done.ast-rejected .badge.ast-lose { background: #111827; color: #F9FAFB; }
+  .card.st-done.ast-rejected .pick.done-box { background: #4B5563; border-color: #6B7280; }
+  .card.st-done.ast-rejected .hide-btn { background: #3A4048; color: #D1D5DB; border-color: #4B5563; }
+  .card.st-done.ast-rejected .detail { background: #262A30; color: #E5E7EB; }
   .card.st-skip { border-left-color: var(--rose); opacity: 0.78; }
   .card.checked { background: var(--accent-soft); border-color: var(--accent); }
   .card.checked.st-pending { border-left-color: var(--accent); }
@@ -681,6 +708,27 @@
   .badge.new { background: var(--accent); color: #fff; font-weight: 800; }
   .badge.new13 { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
   .badge.expired { background: var(--surface-2); color: var(--muted); text-decoration: line-through; }
+  /* 2026-12-29 — 신청완료 점검 결과 배지 */
+  .badge.ast-win { background: var(--green); color: #fff; font-weight: 800; }
+  .badge.ast-act { background: #C2410C; color: #fff; font-weight: 800; }
+  .badge.ast-lose { background: #4B5563; color: #F3F4F6; font-weight: 800; text-decoration: line-through; }
+  .badge.ast-wait { background: var(--surface-2); color: var(--muted); font-weight: 700; }
+  /* 🚨 조치 필요 카드 안의 안내 박스 (action_note) */
+  .action-callout {
+    margin: 5px 0 3px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: #FFE4CE;
+    border: 1px solid #C2410C;
+    color: #7C2D12;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .action-callout.info { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .card.st-done.ast-rejected .action-callout { background: #262A30; border-color: #4B5563; color: #D1D5DB; font-weight: 600; }
   .badge.excl { background: var(--rose-soft); color: var(--rose); font-weight: 700; }
   /* 🛵 배달 음식 배지: 유형·혜택·리뷰·AI 불가(직접 작성) */
   .badge.fdtype { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
@@ -705,6 +753,10 @@
   @media (prefers-color-scheme: dark) {
     .badge.av { background: #232A45; color: #A9B7F5; }
     .badge.rate { background: #3B2F0E; color: #F3C969; }
+    .card.st-done.ast-selected { background: #153B26; }
+    .card.st-done.ast-action_required { background: #3A2410; border-color: #FB923C; border-left-color: #FB923C; }
+    .action-callout { background: #4A2A12; border-color: #FB923C; color: #FED7AA; }
+    .action-callout.info { background: var(--green-soft); border-color: var(--green); color: var(--green); }
   }
   .group-label {
     grid-column: 1 / -1;
@@ -1131,6 +1183,10 @@
       <button type="button" id="refresh-icon-btn" class="refresh-icon-btn" title="목록·상태 새로고침" aria-label="목록과 상태 새로고침">↻</button>
     </div>
     <div class="seg" id="seg"></div>
+    <div id="ast-wrap" class="region-wrap ast-wrap" hidden>
+      <span class="region-label">✅ 완료</span>
+      <div id="ast-row" class="region-row" role="group" aria-label="신청완료 결과 필터 (전체·조치 필요·당첨·대기·탈락)"></div>
+    </div>
     <div id="region-wrap" class="region-wrap" hidden>
       <span class="region-label">📍 거점·지역</span>
       <div id="region-row" class="region-row" role="group" aria-label="맛집 방문형 거점·지역 선택"></div>
@@ -1177,6 +1233,7 @@
         <p class="sub">🍽️ <b>맛집 방문형</b> 탭에서 거점별 <b>🏠 파크타워 20분 · ⛪ 영락교회 20분 · 📍 선릉역 20분 · 👭 연경이네 20분</b>(대중교통·도보 20분 이내, 여러 개 함께 선택 가능)와 <b>💄 더끌림(한남) 도보10분</b>(대중교통 없이 도보만 10분 이내), 또는 지역별(<b>천호·종각·명동·종로·중구·을지로·용산·신용산·이촌·한남·선정릉</b> + <b>삼각지·충무로·신사·압구정·선릉·역삼·광화문·안국·공덕·마포·여의도·이태원·경리단길·성수·건대·강남·논현·잠실·송리단길·삼성·청담·혜화·대학로·반포·서래마을·신당·약수·옥수·홍대·연남·합정·왕십리·행당·신촌·이대</b>, 총 28개 칩)로 모아 볼 수 있어요.</p>
         <p class="sub">📦 <b>배송형</b> 탭에서는 종류별(<b>💄 뷰티 · 🍽️ 식품·음료 · 💊 건강·영양제 · 🏠 리빙·생활 · 👗 패션·잡화 · 📱 디지털·문구 · 🎨 취미·문구 · 🧩 기타</b>)로 모아 볼 수 있어요.</p>
         <p class="sub">🛵 <b>배달 음식</b> 탭에서는 거점별(<b>전체(택배·쿠폰) · 🏠 우리 집 · 민형이네</b>)로 나누고, 배달·포장·기프티콘·배송 조리·밀키트 캠페인을 유형 · 혜택(무료형/할인형) · 리뷰(블로그/일반리뷰)로 모아 볼 수 있어요. 할인형은 정가·할인율·실결제가를 함께 보여 주고, <b>⚠️ AI 불가(직접 작성)</b> 캠페인은 배지로 표시해요.</p>
+        <p class="sub">✅ <b>신청완료</b> 탭에서는 결과별로(<b>전체 · 🚨 조치 필요 · 🎉 당첨 · ⏳ 대기 · ❌ 탈락</b>) 한 번에 걸러 볼 수 있어요. 조치 필요 카드는 해야 할 일 안내를 함께 보여 주고, 탈락 카드는 짙은 회색에 취소선으로 표시해요.</p>
         <div class="stat-row" id="stats"></div>
         <div class="notice">
           🌐 <b>웹 공유 버전</b> — 개인정보(주소·연락처·계정)는 제외됐으며, 체크·신청완료·숨김·추가 항목이 실시간 동기화됩니다. (<code>?add=...</code> 빠른 추가 지원)
@@ -1446,6 +1503,27 @@ function findAnyItem(id) { return ITEMS.find(x => x.id === id) || FOOD_ITEMS.fin
 function personText(item) {
   if (item.fdtype && !Number(item.q)) return "인원 미표시";
   return (item.a == null ? "—" : item.a) + "/" + (item.q == null ? "—" : item.q) + "명";
+}
+
+// ===== ✅ 완료(신청완료) 결과 필터 — 2026-12-29 전수 점검(audit) 결과 =====
+// 🚨 조치 필요(action_required) → 🎉 당첨/선정(selected) → ❌ 탈락/미선정(rejected) → ⏳ 결과 대기(그 외)
+const AST_DEFS = [
+  { k: "all", label: "전체" },
+  { k: "action", label: "🚨 조치 필요" },
+  { k: "won", label: "🎉 당첨" },
+  { k: "wait", label: "⏳ 대기" },
+  { k: "lose", label: "❌ 탈락" }
+];
+let astFilter = "all";
+function astClass(item) {
+  if (!item || item.st !== "done") return "";
+  if (item.action_required || item.audit_st === "action_required") return "action";
+  if (item.audit_st === "selected" || (item.won && !item.audit_st)) return "won";
+  if (item.audit_st === "rejected") return "lose";
+  return "wait";
+}
+function passesAst(item) {
+  return astFilter === "all" || astClass(item) === astFilter;
 }
 
 let statusTab = "todo";       // todo | done | out | revu | food | delivery | fooddel | all
@@ -1726,8 +1804,10 @@ function renderStats() {
   const ruleCnt = outItems.filter(x => isRuleExcluded(x)).length;
   const doneItems = vis.filter(x => x.st === "done");
   const done = doneItems.length;
-  const wonCnt = doneItems.filter(x => x.won).length;
-  const waitAnnCnt = done - wonCnt;
+  const actCnt = doneItems.filter(x => astClass(x) === "action").length;
+  const wonCnt = doneItems.filter(x => astClass(x) === "won").length;
+  const loseCnt = doneItems.filter(x => astClass(x) === "lose").length;
+  const waitAnnCnt = done - actCnt - wonCnt - loseCnt;
   const chCount = {};
   for (const x of vis) chCount[x.ch] = (chCount[x.ch] || 0) + 1;
   let chs = "";
@@ -1740,7 +1820,7 @@ function renderStats() {
     '<span>고를 것 <b>' + todo + '</b></span>' +
     '<span>· 답 기다림 <b>' + blocked + '</b></span>' +
     '<span>· 기준 제외 <b>' + ruleCnt + '</b> · 마감 지남 <b>' + expiredCnt + '</b></span>' +
-    '<span>· 신청완료 <b>' + done + '</b> (발표대기 <b>' + waitAnnCnt + '</b> · 기당첨 <b>' + wonCnt + '</b>)</span>' +
+    '<span>· 신청완료 <b>' + done + '</b> (🚨 조치 필요 <b>' + actCnt + '</b> · 🎉 당첨 <b>' + wonCnt + '</b> · ⏳ 대기 <b>' + waitAnnCnt + '</b> · ❌ 탈락 <b>' + loseCnt + '</b>)</span>' +
     '<span>· 레뷰 <b>' + revuCount() + '</b>' + (hideRevu ? " 숨김" : "") + (chs ? ' / ' + chs : '') + '</span>' +
     '<span>· 🛵 배달 음식 <b>' + visibleFood().length + '</b></span>' +
     (hidden ? '<span class="hf">· 숨긴 레뷰에 체크 <b>' + hidden + '</b></span>' : '') +
@@ -1818,6 +1898,35 @@ function renderDelivery() {
     b.setAttribute("aria-label", (k === "전체" ? "전체 배송형 종류" : (def.label + " 배송형")) + " " + n + "건");
     b.innerHTML = esc(k === "전체" ? "전체" : def.label) + '<span class="rn">' + n + "</span>";
     b.onclick = () => { dcatKey = k; renderDelivery(); renderSeg(); renderList(); };
+    el.appendChild(b);
+  }
+  el.scrollLeft = prevScroll;
+  keepActivePillVisible(el);
+}
+// ✅ 신청완료(완료) 결과 필터 칩 — 완료 탭에서만 보여 주고, 지금 검색·칩까지 반영한 건수를 붙인다
+function renderAstRow() {
+  const wrap = document.getElementById("ast-wrap");
+  const el = document.getElementById("ast-row");
+  if (!wrap || !el) return;
+  const active = statusTab === "done" && !showHidden;
+  wrap.hidden = !active;
+  if (!active) return;
+  const q = searchQuery();
+  const base = tabSource("done").filter(x => x.st === "done" && matchQuery(x, q) && passesPicked(x) && passesChip(x, chipKey));
+  const prevScroll = el.scrollLeft;
+  el.innerHTML = "";
+  if (!AST_DEFS.some(d => d.k === astFilter)) astFilter = "all";
+  for (const d of AST_DEFS) {
+    const n = d.k === "all" ? base.length : base.filter(x => astClass(x) === d.k).length;
+    if (d.k !== "all" && n === 0 && astFilter !== d.k) continue;   // 빈 칩은 그리지 않는다 (선택 중이면 남겨 해제할 수 있게)
+    const on = astFilter === d.k;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "region-pill ast-pill ast-" + d.k + (on ? " active" : "") + (n === 0 ? " zero" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", d.label + " 신청완료 " + n + "건");
+    b.innerHTML = esc(d.label) + '<span class="rn">' + n + "</span>";
+    b.onclick = () => { astFilter = on ? "all" : d.k; renderAstRow(); renderSeg(); renderList(); };
     el.appendChild(b);
   }
   el.scrollLeft = prevScroll;
@@ -1972,6 +2081,10 @@ function renderFilterToggle() {
     const dd = DCAT_DEFS.find(d => d.k === dcatKey);
     if (dd) parts.push(dd.label);
   }
+  if (statusTab === "done" && astFilter !== "all") {
+    const ad = AST_DEFS.find(a => a.k === astFilter);
+    if (ad) parts.push(ad.label);
+  }
   if (statusTab === "fooddel") {
     if (fdHubKey !== "nationwide") {
       const hd = FD_HUB_DEFS.find(x => x.k === fdHubKey);
@@ -2017,11 +2130,11 @@ function getDeadlineInfo(d) {
   let info = { key: "", label: DEADLINE_NONE_LABEL, ts: Infinity, valid: false };
   if (raw) {
     let y = 0, m = 0, day = 0;
-    let mm = raw.match(/^(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})$/);
+    let mm = raw.match(/^(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})(?:\s+\d{1,2}:\d{2})?$/);
     if (mm) {
       y = parseInt(mm[1], 10); m = parseInt(mm[2], 10); day = parseInt(mm[3], 10);
     } else {
-      mm = raw.match(/^(\d{1,2})\s*[-./]\s*(\d{1,2})$/);
+      mm = raw.match(/^(\d{1,2})\s*[-./]\s*(\d{1,2})(?:\s+\d{1,2}:\d{2})?$/);
       if (mm) {
         m = parseInt(mm[1], 10); day = parseInt(mm[2], 10);
         y = m < 6 ? 2027 : 2026;   // 연도 없는 M/D: 1~5월은 내년(2027), 6~12월은 올해(2026)
@@ -2138,6 +2251,10 @@ function detailHtml(item) {
   h += '<div class="grp"><h4>분량·형식</h4><div class="kv">' + esc(item.m || "—") + "</div></div>";
   if (item.ai) h += '<div class="grp"><h4>AI 불가</h4><div class="kv">⚠️ AI 불가(직접 작성) — AI 생성 리뷰 금지 문구가 있는 캠페인입니다. 직접 작성해야 합니다.</div></div>';
   if (item.hold) h += '<div class="grp"><h4>답 기다림 사유</h4><div class="kv">' + esc(item.hold) + "</div></div>";
+  if (item.audit_st) {
+    const astLabel = { selected: "🎉 당첨/선정", action_required: "🚨 조치 필요", rejected: "❌ 탈락/미선정" }[item.audit_st] || item.audit_st;
+    h += '<div class="grp"><h4>점검 결과' + (item.audit_at ? " · " + esc(item.audit_at) : "") + '</h4><div class="kv">' + astLabel + (item.action_note ? " — " + esc(item.action_note) : "") + "</div></div>";
+  }
   if (item.aiNo) h += '<div class="grp"><h4>제외 사유</h4><div class="kv">AI 사용 불가 캠페인 — 표시만 하고 신청하지 않습니다.</div></div>';
   if (item.alcReq) h += '<div class="grp"><h4>제외 사유</h4><div class="kv">주류 주문 필수·포함 캠페인 — 영구 제외 대상입니다.</div></div>';
   if (item.faceNo) h += '<div class="grp"><h4>제외 사유</h4><div class="kv">얼굴 전체 노출 필수 캠페인 — 제외 대상입니다.</div></div>';
@@ -2156,6 +2273,15 @@ function statusBadge(item) {
   if (item.st === "blocked") return '<span class="badge blocked">답 기다림</span>';
   if (item.st === "skip") return '<span class="badge skip">취소함</span>';
   return "";
+}
+// 2026-12-29 점검 결과 배지: 🎉 당첨/선정 · 🚨 조치 필요 · ❌ 탈락/미선정 · ⏳ 결과 대기
+function auditBadge(item) {
+  if (item.st !== "done") return "";
+  const c = astClass(item);
+  if (c === "action") return '<span class="badge ast-act">🚨 조치 필요</span>';
+  if (c === "won") return '<span class="badge ast-win">🎉 당첨/선정</span>';
+  if (c === "lose") return '<span class="badge ast-lose">❌ 탈락/미선정</span>';
+  return '<span class="badge ast-wait">⏳ 결과 대기</span>';
 }
 function groupLabel(key, n, latest) {
   const d = document.createElement("div");
@@ -2187,7 +2313,7 @@ function passesChip(item, key) {
 }
 function inTab(item, tab) {
   if (tab === "todo") return canPick(item);
-  if (tab === "done") return item.st === "done";
+  if (tab === "done") return item.st === "done" && passesAst(item);
   if (tab === "out") return outOfScope(item);
   if (tab === "food") return isFoodVisit(item) && matchesRegion(item, regionKey) && matchesHubs(item);
   if (tab === "delivery") return isDelivery(item);
@@ -2337,6 +2463,7 @@ function baseRows() {
 function renderList() {
   renderRegion();
   renderDelivery();
+  renderAstRow();
   renderFoodDel();
   renderFilterToggle();
   const q = searchQuery();
@@ -2459,7 +2586,7 @@ function renderList() {
     const ratio = r !== null ? r.toFixed(1) : "—";
     const card = document.createElement("div");
     card.dataset.id = item.id;
-    card.className = "card st-" + item.st + (picked ? " checked" : "") + (pickedOk ? " picked-ok" : "") + (isHid ? " is-hidden" : "") + (outOfScope(item) ? " st-out" : "");
+    card.className = "card st-" + item.st + (picked ? " checked" : "") + (pickedOk ? " picked-ok" : "") + (isHid ? " is-hidden" : "") + (outOfScope(item) ? " st-out" : "") + (item.st === "done" && item.audit_st ? " ast-" + item.audit_st : "");
 
     let badges = "";
     if (item.add) {
@@ -2479,6 +2606,7 @@ function renderList() {
     }
     if (item.walk) badges += '<span class="badge visit">' + esc(shortWalk(item)) + "</span>";
     badges += statusBadge(item);
+    badges += auditBadge(item);
     if (isHid) badges += '<span class="badge">숨김</span>';
     if (item.st !== "done" && isExpired(item)) badges += '<span class="badge expired">⌛ 마감 지남</span>';
     if (item.aiNo) badges += '<span class="badge excl">⛔ AI 사용 불가</span>';
@@ -2499,12 +2627,18 @@ function renderList() {
     else if (item.st === "skip" || !pickable) box = '<div class="pick skip-box">×</div>';
     else box = '<button type="button" class="pick" aria-label="선택">' + (picked ? "✓" : "") + "</button>";
 
+    // 🚨 조치 필요(및 당첨·탈락) 카드 안 action_note 안내 박스 — 조치 필요는 주황/빨강, 당첨은 초록 정보, 탈락은 회색
+    const acCls = astClass(item);
+    const callout = (item.action_note && (acCls === "action" || acCls === "won" || acCls === "lose"))
+      ? '<div class="action-callout' + (acCls === "action" ? "" : (acCls === "won" ? " info" : "")) + '">' + esc(item.action_note) + "</div>"
+      : "";
     card.innerHTML =
       '<div class="card-top">' + box +
         '<div class="body">' +
           '<div class="badges">' + badges + "</div>" +
           '<div class="name">' + esc(item.name) + "</div>" +
           (item.desc ? '<div class="desc">' + esc(item.desc) + "</div>" : "") +
+          callout +
           (item.fdtype && item.price ? '<div class="fdprice">' + esc(item.price) + "</div>" : "") +
           (rw.text ? '<div class="reward' + (rw.extra ? " extra" : "") + '">' + (rw.extra ? "＋ " : "") + esc(rw.text) + "</div>" : "") +
           '<div class="keyline"><span class="k-person">' + esc(personText(item)) + '</span><span class="sep">·</span><span class="k-dead' + dlCls + '">마감 ' + esc(item.d || "미정") + "</span></div>" +

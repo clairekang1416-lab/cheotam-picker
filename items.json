@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-28T04:50:00+09:00",
- "count": 1265,
+ "updatedAt": "2026-12-29T11:54:00+09:00",
+ "count": 1266,
  "items": [
   {
    "id": "rp-327615",
@@ -32,7 +32,12 @@
    "url": "https://www.reviewplace.co.kr/pr/?id=327615",
    "hubs": [
     "seolleung"
-   ]
+   ],
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "확정 방문 1/4(월) 14:00 · 리뷰 마감 1/6",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-327651",
@@ -95,7 +100,12 @@
    "url": "https://weu.kr/detailPage/20545?type=winner",
    "hubs": [
     "dk"
-   ]
+   ],
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "보관 · 미선정",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "weu-20683",
@@ -123,7 +133,12 @@
    "url": "https://weu.kr/detailPage/20683?type=winner",
    "payback": false,
    "tax": false,
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "앱 배송지 입력 완료 (12/29) · 리뷰 마감 1/18 · 컬러 표기 불일치 확인 주의",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "reviewwave-1797225771",
@@ -215,7 +230,12 @@
    "tax": false,
    "won": true,
    "appliedAt": "2026-12-21",
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "action_required",
+   "audit_new": false,
+   "action_required": true,
+   "action_note": "🚨 리뷰 등록 마감 D-2 (2026-12-31)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "gaboja-386287",
@@ -513,7 +533,12 @@
    "url": "https://www.assaview.co.kr/campaign.php?cp_id=1797218533011",
    "appliedAt": "2026-12-18",
    "announceDate": "12/21",
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "action_required",
+   "audit_new": false,
+   "action_required": true,
+   "action_note": "🚨 리뷰 미션 제출 D-3 (마감 2027-01-01)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "1797394993891",
@@ -876,7 +901,12 @@
     "경쟁 5.3:1(53/10) · 앰플류"
    ],
    "url": "https://tqueens.net/taste/1684399",
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "tq-1696927",
@@ -2704,7 +2734,12 @@
    "url": "https://www.ringble.co.kr/detail.php?number=287804&category=829",
    "appliedAt": "2026-12-18",
    "announceDate": "12/22",
-   "dcat": "food"
+   "dcat": "food",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "리뷰 마감 1/8",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "ring-287934",
@@ -4439,7 +4474,12 @@
    "tax": false,
    "appliedAt": "2026-12-18",
    "announceDate": "12/22",
-   "dcat": "health"
+   "dcat": "health",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "리뷰 마감 1/5",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "ring-287904",
@@ -4541,7 +4581,12 @@
    "url": "https://www.ringble.co.kr/detail.php?number=287913&category=829",
    "payback": true,
    "tax": false,
-   "dcat": "health"
+   "dcat": "health",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "리뷰 마감 1/6",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "assaview-1797318700303",
@@ -5469,7 +5514,12 @@
    "area": "중구",
    "hubs": [
     "church"
-   ]
+   ],
+   "audit_st": "action_required",
+   "audit_new": false,
+   "action_required": true,
+   "action_note": "방문 2~3일 전 예약 필수 (준형 님 1/11~15 평일 동행 회신 대기)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "ej-18455452",
@@ -21039,7 +21089,12 @@
    "tax": false,
    "area": "상수",
    "desc": "홍대 곱창",
-   "hubs": []
+   "hubs": [],
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "보관 · 미선정",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rl-reviewjin-16551",
@@ -26150,7 +26205,12 @@
    "payback": false,
    "tax": false,
    "desc": "리빙·생활용품",
-   "dcat": "living"
+   "dcat": "living",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (10/10)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-327486",
@@ -26247,7 +26307,12 @@
    "payback": false,
    "tax": false,
    "desc": "빵·떡·디저트",
-   "dcat": "food"
+   "dcat": "food",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (10/10)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-327788",
@@ -26346,7 +26411,12 @@
    "payback": true,
    "tax": false,
    "desc": "집·가전",
-   "dcat": "digital"
+   "dcat": "digital",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (신청 535/5)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-327878",
@@ -26411,7 +26481,12 @@
    "payback": false,
    "tax": false,
    "desc": "뷰티·케어",
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (743/5)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-327883",
@@ -26576,7 +26651,12 @@
    "payback": false,
    "tax": false,
    "desc": "하루단백쌀 — 고단백 고식이섬유 쌀",
-   "dcat": "food"
+   "dcat": "food",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (10/10)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-328132",
@@ -30124,7 +30204,12 @@
    "payback": true,
    "tax": false,
    "desc": "커피·차·음료",
-   "dcat": "living"
+   "dcat": "living",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "구매평+블로그 +15,100P 환급 (스토어 실측 14,200원 · 마감 1/13)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "dq-1709459",
@@ -31070,7 +31155,12 @@
    "payback": false,
    "tax": false,
    "desc": "스몰윙즈 연천율무 오일팩 50g",
-   "dcat": "beauty"
+   "dcat": "beauty",
+   "audit_st": "selected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "tq-1708733",
@@ -37671,7 +37761,12 @@
    "payback": true,
    "tax": false,
    "desc": "마운틴스톤 라이트락 미용 삼각대 (핑크)",
-   "dcat": "living"
+   "dcat": "living",
+   "audit_st": "action_required",
+   "audit_new": true,
+   "action_required": true,
+   "action_note": "🚨 신규 당첨! 12/31까지 쿠팡 선구매(21,700원→21,700C 페이백) · 등록 1/7 · AI 리뷰 금지",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "stylec-175282",
@@ -38686,7 +38781,12 @@
    "payback": true,
    "tax": false,
    "desc": "2027년 제철 음식 달력",
-   "dcat": "living"
+   "dcat": "living",
+   "audit_st": "action_required",
+   "audit_new": true,
+   "action_required": true,
+   "action_note": "🚨 신규 당첨! 12/31까지 쿠팡 선구매(14,900원→14,900C 페이백) · 등록 1/7 · AI 리뷰 금지",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "stylec-176224",
@@ -43222,6 +43322,33 @@
    "area": "반포·서래마을",
    "desc": "서초 신반포 마사지 — 건식 스포츠 60분 / 오일 아로마 60분",
    "hubs": []
+  },
+  {
+   "id": "av-1797238896399",
+   "ch": "av",
+   "cat": "음식",
+   "type": "방문",
+   "st": "done",
+   "add": "12/29",
+   "walk": "포스코사거리 (삼성·선릉권)",
+   "name": "[서울 강남구] 반포식스 포스코사거리점 — 40,000원 식사권",
+   "reward": "40,000원 상당 식사권",
+   "a": 0,
+   "q": 0,
+   "d": "12/31 11:06",
+   "per": "선정 12/29 11:06 · 등록마감 12/31 11:06 · 리뷰 방문일+5일",
+   "m": "48시간 내 방문 예약 미션(방문일 등록) 필수 · 리뷰 방문일+5일",
+   "flag": "2026-12-29 11:06 선정 (방문일 미제출)",
+   "url": "https://www.assaview.co.kr/",
+   "won": true,
+   "audit_st": "action_required",
+   "audit_new": false,
+   "action_required": true,
+   "action_note": "🚨 48시간 내 방문 일정 등록 마감 (2026-12-31 11:06) · 평일 13~19시 / 주말 11~19시 · 방문일 미제출",
+   "audit_at": "2026-12-29 11:54",
+   "hubs": [
+    "seolleung"
+   ]
   }
  ],
  "foodItems": [
@@ -44986,7 +45113,12 @@
    "review": "블로그",
    "ai": false,
    "desc": "빵·떡·디저트",
-   "hub": "nationwide"
+   "hub": "nationwide",
+   "audit_st": "rejected",
+   "audit_new": false,
+   "action_required": false,
+   "action_note": "12/29 발표 완료 · 미선정 (10/10)",
+   "audit_at": "2026-12-29 11:54"
   },
   {
    "id": "rp-328351",
