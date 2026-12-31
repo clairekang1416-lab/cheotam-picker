@@ -1332,7 +1332,7 @@ let FOOD_ITEMS = [];             // 🛵 배달 음식 전용 배열 (items.json
 let DATA_UPDATED_AT = "";
 let DATA_DONE_IDS = new Set();   // items.json 기준 신청완료 id (동기화 델타 계산용)
 
-const CH_LABEL = { revu: "레뷰", av: "아싸뷰", dq: "디너여왕", tq: "택배여왕", sc: "스타일씨", popo: "포포몬", ring: "링블", rn: "리뷰노트", bq: "뷰티여왕", pr: "파우더룸", chm: "체험인", mr: "미블", jam: "잠자리", rp: "리뷰플", tri: "트리피카", real: "리얼리뷰", chvu: "체험뷰", sol: "서울오빠", pb: "플랜비픽", cherivu: "체리뷰", keyplat: "키플랫", cheri: "체리뷰", keyp: "키플랫" };
+const CH_LABEL = { revu: "레뷰", av: "아싸뷰", dq: "디너여왕", tq: "택배여왕", sc: "스타일씨", popo: "포포몬", ring: "링블", rn: "리뷰노트", bq: "뷰티여왕", pr: "파우더룸", chm: "체험인", mr: "미블", jam: "잠자리", rp: "리뷰플", tri: "트리피카", real: "리얼리뷰", chvu: "체험뷰", sol: "서울오빠", pb: "플랜비픽", cherivu: "체리뷰", keyplat: "키플랫", cheri: "체리뷰", keyp: "키플랫", "99das": "구구다스", clipview: "클립뷰", dinodan: "디노단" };
 // 데이터 채널 키와 옛 UI 키 호환 (cheri→cherivu, keyp→keyplat). 칩·라벨·통계는 normCh로 묶는다.
 const CH_ALIAS = { cheri: "cherivu", keyp: "keyplat" };
 function normCh(ch) { return CH_ALIAS[ch] || ch; }
@@ -1371,6 +1371,9 @@ const CHIP_DEFS = [
   { k: "ch:rvu", label: "리뷰어스" },
   { k: "ch:gabo", label: "가보자" },
   { k: "ch:omb", label: "오마이블로그" },
+  { k: "ch:99das", label: "구구다스" },
+  { k: "ch:clipview", label: "클립뷰" },
+  { k: "ch:dinodan", label: "디노단" },
   { k: "ch:ccook", label: "체리쿡" },
   { k: "ch:pb", label: "플랜비픽" },
   { k: "cat:음식", label: "음식" },
@@ -2751,7 +2754,7 @@ const DEFAULT_CHANNEL_LABELS = {
   ring: "링블", ch: "체험인", mb: "미블", jam: "잠자리",
   tri: "트리피카", pr: "파우더룸", wairi: "와이리", etc: "기타",
   weu: "위유", rvw: "리뷰웨이브", keyp: "키플랫", keyplat: "키플랫", meta: "메타체험단", cheri: "체리뷰", cherivu: "체리뷰",
-  rvu: "리뷰어스", gabo: "가보자체험단", omb: "오마이블로그", ccook: "체리쿡", pb: "플랜비픽"
+  rvu: "리뷰어스", gabo: "가보자체험단", omb: "오마이블로그", ccook: "체리쿡", pb: "플랜비픽", "99das": "구구다스", clipview: "클립뷰", dinodan: "디노단"
 };
 if (typeof CH_LABEL !== "undefined") {
   Object.assign(CH_LABEL, DEFAULT_CHANNEL_LABELS, CH_LABEL);
