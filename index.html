@@ -1332,7 +1332,10 @@ let FOOD_ITEMS = [];             // 🛵 배달 음식 전용 배열 (items.json
 let DATA_UPDATED_AT = "";
 let DATA_DONE_IDS = new Set();   // items.json 기준 신청완료 id (동기화 델타 계산용)
 
-const CH_LABEL = { revu: "레뷰", av: "아싸뷰", dq: "디너여왕", tq: "택배여왕", sc: "스타일씨", popo: "포포몬", ring: "링블", rn: "리뷰노트", bq: "뷰티여왕", pr: "파우더룸", chm: "체험인", mr: "미블", jam: "잠자리", rp: "리뷰플", tri: "트리피카", real: "리얼리뷰", chvu: "체험뷰", sol: "서울오빠", pb: "플랜비픽" };
+const CH_LABEL = { revu: "레뷰", av: "아싸뷰", dq: "디너여왕", tq: "택배여왕", sc: "스타일씨", popo: "포포몬", ring: "링블", rn: "리뷰노트", bq: "뷰티여왕", pr: "파우더룸", chm: "체험인", mr: "미블", jam: "잠자리", rp: "리뷰플", tri: "트리피카", real: "리얼리뷰", chvu: "체험뷰", sol: "서울오빠", pb: "플랜비픽", cherivu: "체리뷰", keyplat: "키플랫", cheri: "체리뷰", keyp: "키플랫" };
+// 데이터 채널 키와 옛 UI 키 호환 (cheri→cherivu, keyp→keyplat). 칩·라벨·통계는 normCh로 묶는다.
+const CH_ALIAS = { cheri: "cherivu", keyp: "keyplat" };
+function normCh(ch) { return CH_ALIAS[ch] || ch; }
 
 const CHIP_DEFS = [
   { k: "all", label: "전체" },
@@ -1363,8 +1366,8 @@ const CHIP_DEFS = [
   { k: "ch:weu", label: "위유" },
   { k: "ch:rvw", label: "리뷰웨이브" },
   { k: "ch:meta", label: "메타체험단" },
-  { k: "ch:keyp", label: "키플랫" },
-  { k: "ch:cheri", label: "체리뷰" },
+  { k: "ch:keyplat", label: "키플랫" },
+  { k: "ch:cherivu", label: "체리뷰" },
   { k: "ch:rvu", label: "리뷰어스" },
   { k: "ch:gabo", label: "가보자" },
   { k: "ch:omb", label: "오마이블로그" },
@@ -1470,7 +1473,7 @@ const FOOD_CH_LABEL = {
   pv: "파블로체험단", cloudreview: "클라우드리뷰", sol: "서울오빠", rp: "리뷰플레이스", chvu: "체험뷰",
   tble: "티블", cherivu: "체리뷰", mr: "미블"
 };
-function foodChLabel(ch) { return FOOD_CH_LABEL[ch] || CH_LABEL[ch] || ch || ""; }
+function foodChLabel(ch) { return FOOD_CH_LABEL[ch] || CH_LABEL[ch] || CH_LABEL[normCh(ch)] || ch || ""; }
 const FD_TYPE_DEFS = [
   { k: "배달·포장", label: "🛵 배달·포장" },
   { k: "기프티콘·쿠폰", label: "🎫 기프티콘·쿠폰" },
@@ -1714,7 +1717,7 @@ function ensureChipValid() {
           ? vis.filter(x => { const r = ratioOf(x); return r !== null && r > 5 && r <= 15; }).length
       : chipKey.startsWith("cat:")
         ? vis.filter(x => x.cat === chipKey.slice(4)).length
-        : vis.filter(x => x.ch === chipKey.slice(3)).length;
+        : vis.filter(x => normCh(x.ch) === normCh(chipKey.slice(3))).length;
   if (n === 0) chipKey = "all";   // 숨김으로 비어버린 칩은 전체로 되돌림
 }
 function renderHiddenBar() {
@@ -1778,7 +1781,7 @@ function setHideRevu(on) {
     else if (chipKey === "prob:high") n = vis.filter(x => { const r = ratioOf(x); return r !== null && r <= 5; }).length;
     else if (chipKey === "prob:mid") n = vis.filter(x => { const r = ratioOf(x); return r !== null && r > 5 && r <= 15; }).length;
     else if (chipKey.startsWith("cat:")) n = vis.filter(x => x.cat === chipKey.slice(4)).length;
-    else n = vis.filter(x => x.ch === chipKey.slice(3)).length;
+    else n = vis.filter(x => normCh(x.ch) === normCh(chipKey.slice(3))).length;
     if (n === 0) chipKey = "all";   // 숨김으로 비어버린 칩은 전체로 되돌림
   }
   clearArmed = false;
@@ -1821,7 +1824,7 @@ function renderStats() {
   const loseCnt = doneItems.filter(x => astClass(x) === "lose").length;
   const waitAnnCnt = done - actCnt - wonCnt - loseCnt;
   const chCount = {};
-  for (const x of vis) chCount[x.ch] = (chCount[x.ch] || 0) + 1;
+  for (const x of vis) { const ck = normCh(x.ch); chCount[ck] = (chCount[ck] || 0) + 1; }
   let chs = "";
   for (const k of Object.keys(chCount).sort((a, b) => chCount[b] - chCount[a])) {
     chs += (chs ? " / " : "") + (CH_LABEL[k] || k) + " <b>" + chCount[k] + "</b>";
@@ -2070,7 +2073,7 @@ function renderChips() {
     else if (c.k === "prob:high") n = vis.filter(x => { const r = ratioOf(x); return r !== null && r <= 5; }).length;
     else if (c.k === "prob:mid") n = vis.filter(x => { const r = ratioOf(x); return r !== null && r > 5 && r <= 15; }).length;
     else if (c.k.startsWith("cat:")) n = vis.filter(x => x.cat === c.k.slice(4)).length;
-    else n = vis.filter(x => x.ch === c.k.slice(3)).length;
+    else n = vis.filter(x => normCh(x.ch) === normCh(c.k.slice(3))).length;
     if (n === 0 && c.k !== "all") continue;
     const btn = document.createElement("button");
     btn.type = "button";
@@ -2322,7 +2325,7 @@ function passesChip(item, key) {
   if (key === "prob:high") { const r = ratioOf(item); return r !== null && r <= 5; }
   if (key === "prob:mid") { const r = ratioOf(item); return r !== null && r > 5 && r <= 15; }
   if (key.startsWith("cat:")) return item.cat === key.slice(4);
-  if (key.startsWith("ch:")) return item.ch === key.slice(3);
+  if (key.startsWith("ch:")) return normCh(item.ch) === normCh(key.slice(3));
   return true;
 }
 function inTab(item, tab) {
@@ -2747,7 +2750,7 @@ const DEFAULT_CHANNEL_LABELS = {
   tq: "택배의여왕", av: "아싸뷰", sc: "스타일씨", popo: "포포몬",
   ring: "링블", ch: "체험인", mb: "미블", jam: "잠자리",
   tri: "트리피카", pr: "파우더룸", wairi: "와이리", etc: "기타",
-  weu: "위유", rvw: "리뷰웨이브", keyp: "키플랫", meta: "메타체험단", cheri: "체리뷰",
+  weu: "위유", rvw: "리뷰웨이브", keyp: "키플랫", keyplat: "키플랫", meta: "메타체험단", cheri: "체리뷰", cherivu: "체리뷰",
   rvu: "리뷰어스", gabo: "가보자체험단", omb: "오마이블로그", ccook: "체리쿡", pb: "플랜비픽"
 };
 if (typeof CH_LABEL !== "undefined") {
